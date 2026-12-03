@@ -8,8 +8,9 @@
     <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/admin.css">
-    <script src="js/translations.js" defer></script>
-    <script src="js/admin.js" defer></script>
+    <script src="js/translations.js"></script>
+    <script src="vendor/zip-2.8.13.min.js" defer></script>
+    <script type="module" src="js/admin.js"></script>
   </head>
   <body>
     <div class="site-shell admin-page">
@@ -29,7 +30,7 @@
         </nav>
       </header>
 
-      <main class="admin-main container">
+      <main class="admin-main container" id="login-view">
         <div class="admin-intro">
           <div class="admin-lock" aria-hidden="true">
             <svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v2"></path></svg>
@@ -46,12 +47,12 @@
               <p class="panel-kicker" data-i18n="admin.panelKicker">SERVICE CONNECTION</p>
               <h2 id="access-title" data-i18n="admin.panelTitle">Connect your workspace</h2>
             </div>
-            <span class="phase-badge" data-i18n="admin.phaseBadge">PHASE 1</span>
+            <span class="phase-badge" data-i18n="admin.phaseBadge">PHASE 2.1</span>
           </div>
 
           <div class="phase-notice" role="note">
             <span class="notice-icon" aria-hidden="true">i</span>
-            <p data-i18n="admin.phaseNotice">API connection is planned for the next phase. Nothing is sent or saved in this frontend preview.</p>
+            <p data-i18n="admin.phaseNotice">Tokens are sent only to GitHub and Hugging Face to verify the configured repositories. They are never saved here.</p>
           </div>
 
           <form id="admin-form" novalidate>
@@ -83,13 +84,130 @@
               <span data-i18n="admin.connect">Connect / Continue</span>
               <span class="button-arrow" aria-hidden="true">→</span>
             </button>
-            <p class="form-status" id="form-status" role="status" aria-live="polite" data-i18n="admin.formNotice">Connection validation will be available in Phase 2.</p>
+            <p class="form-status" id="form-status" role="status" aria-live="polite" data-i18n="admin.formNotice">Both services must be verified before the dashboard opens.</p>
           </form>
         </section>
       </main>
 
+      <main class="dashboard-view container" id="dashboard-view" hidden>
+        <header class="dashboard-header">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span data-i18n="dashboard.eyebrow">RESOURCE CONTROL</span></p>
+            <h1 data-i18n="dashboard.title">Plugin catalog</h1>
+            <p class="dashboard-description" data-i18n="dashboard.description">Manage the resources published to the AE Manager utility.</p>
+          </div>
+          <div class="dashboard-connection-area">
+            <div class="connection-pills" aria-label="Service connection status">
+              <span class="connection-pill"><span class="connection-indicator is-connected" aria-hidden="true"></span><span data-i18n="dashboard.github">GitHub</span><b id="github-status" data-i18n="dashboard.connected">Connected</b></span>
+              <span class="connection-pill"><span class="connection-indicator is-connected" aria-hidden="true"></span><span data-i18n="dashboard.huggingFace">Hugging Face</span><b id="hf-status" data-i18n="dashboard.connected">Connected</b></span>
+            </div>
+            <button class="button button-quiet button-small" id="disconnect-button" type="button" data-i18n="dashboard.disconnect">Disconnect</button>
+          </div>
+        </header>
+
+        <section class="stats-grid" aria-label="Catalog statistics">
+          <article class="stat-card"><span class="stat-label" data-i18n="dashboard.statResources">Total resources</span><strong data-stat="resources">—</strong></article>
+          <article class="stat-card"><span class="stat-label" data-i18n="dashboard.statPlugins">Plugins</span><strong data-stat="plugin">—</strong></article>
+          <article class="stat-card"><span class="stat-label" data-i18n="dashboard.statScripts">Scripts</span><strong data-stat="script">—</strong></article>
+          <article class="stat-card"><span class="stat-label" data-i18n="dashboard.statPresets">Presets</span><strong data-stat="preset">—</strong></article>
+          <article class="stat-card"><span class="stat-label" data-i18n="dashboard.statExtensions">Extensions</span><strong data-stat="cep-extension">—</strong></article>
+          <article class="stat-card"><span class="stat-label" data-i18n="dashboard.statInstallers">Installer entries</span><strong data-stat="installer">—</strong></article>
+        </section>
+
+        <section class="catalog-section" aria-labelledby="catalog-heading">
+          <div class="catalog-toolbar">
+            <div class="toolbar-heading">
+              <div>
+                <p class="panel-kicker" data-i18n="dashboard.catalogKicker">PUBLIC CATALOG</p>
+                <h2 id="catalog-heading" data-i18n="dashboard.catalogTitle">Available resources</h2>
+              </div>
+              <button class="button button-primary button-small" id="add-plugin-button" type="button"><span aria-hidden="true">+</span><span data-i18n="dashboard.addPlugin">Add Plugin</span></button>
+            </div>
+            <div class="toolbar-controls">
+              <label class="search-control"><span class="sr-only" data-i18n="dashboard.searchLabel">Search resources</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 5 5"></path></svg><input id="catalog-search" type="search" data-i18n-placeholder="dashboard.searchPlaceholder" placeholder="Search resources"></label>
+              <select id="type-filter" aria-label="Filter by type"><option value="all" data-i18n="dashboard.filterAllTypes">All types</option><option value="plugin" data-i18n="types.plugin">Plugin</option><option value="script" data-i18n="types.script">Script</option><option value="preset" data-i18n="types.preset">Preset</option><option value="cep-extension" data-i18n="types.cep-extension">CEP Extension</option><option value="installer" data-i18n="types.installer">Installer</option></select>
+              <select id="ae-filter" aria-label="Filter by After Effects version"><option value="all" data-i18n="dashboard.filterAllVersions">All AE versions</option></select>
+              <select id="sort-filter" aria-label="Sort resources"><option value="updated" data-i18n="dashboard.sortUpdated">Recently updated</option><option value="created" data-i18n="dashboard.sortCreated">Recently created</option><option value="name" data-i18n="dashboard.sortName">Name</option><option value="version" data-i18n="dashboard.sortVersion">Latest version</option><option value="size" data-i18n="dashboard.sortSize">Archive size</option></select>
+              <div class="view-toggle" role="group" data-i18n-aria-label="dashboard.viewLabel" aria-label="Catalog view">
+                <button class="view-button is-active" id="cards-view-button" type="button" data-view="cards" aria-pressed="true"><span aria-hidden="true">▦</span><span data-i18n="dashboard.cards">Cards</span></button>
+                <button class="view-button" id="list-view-button" type="button" data-view="list" aria-pressed="false"><span aria-hidden="true">☷</span><span data-i18n="dashboard.list">List</span></button>
+              </div>
+              <button class="icon-button" id="refresh-button" type="button" data-i18n-aria-label="dashboard.refresh" aria-label="Refresh catalog"><span aria-hidden="true">↻</span></button>
+            </div>
+          </div>
+
+          <div class="dashboard-alert" id="dashboard-alert" role="status" aria-live="polite" hidden></div>
+          <div class="catalog-loading" id="catalog-loading" hidden><span class="loading-spinner" aria-hidden="true"></span><span data-i18n="dashboard.loading">Loading catalog…</span></div>
+
+          <div class="empty-state" id="empty-state" hidden>
+            <div class="empty-icon" aria-hidden="true">✦</div>
+            <h3 data-i18n="dashboard.emptyTitle">Your catalog is empty</h3>
+            <p data-i18n="dashboard.emptyDescription">Add the first resource to create a catalog entry and publish its first release.</p>
+            <button class="button button-primary button-small" id="empty-add-button" type="button" data-i18n="dashboard.addFirst">Add your first plugin</button>
+          </div>
+
+          <div class="plugin-grid" id="catalog-grid"></div>
+          <div class="plugin-list" id="catalog-list" hidden></div>
+        </section>
+      </main>
+
+      <dialog class="plugin-dialog" id="plugin-dialog" aria-labelledby="plugin-dialog-title">
+        <form id="plugin-form" novalidate>
+          <header class="dialog-header">
+            <div><p class="panel-kicker" data-i18n="form.kicker">CATALOG ENTRY</p><h2 id="plugin-dialog-title" data-i18n="form.addTitle">Add plugin</h2></div>
+            <button class="dialog-close" type="button" data-close-dialog data-i18n-aria-label="form.close" aria-label="Close">×</button>
+          </header>
+          <div class="dialog-body">
+            <div class="form-progress" aria-hidden="true"><span class="is-active">01</span><i></i><span>02</span><i></i><span>03</span></div>
+            <section class="form-section" aria-labelledby="information-heading">
+              <div class="form-section-heading"><span>01</span><div><h3 id="information-heading" data-i18n="form.information">Information</h3><p data-i18n="form.informationHint">How this resource appears in the public catalog.</p></div></div>
+              <div class="form-grid">
+                <label class="form-field span-2"><span data-i18n="form.name">Plugin name</span><input id="plugin-name" name="name" required autocomplete="off" data-i18n-placeholder="form.namePlaceholder" placeholder="e.g. Motion Tools"><small data-i18n="form.required">Required</small></label>
+                <label class="form-field"><span data-i18n="form.id">Plugin ID</span><input id="plugin-id" name="id" required pattern="[a-z0-9]+(?:-[a-z0-9]+)*" autocomplete="off" placeholder="motion-tools"><small id="plugin-id-help" data-i18n="form.idHelp">Lowercase URL-safe identifier. It must be unique.</small></label>
+                <label class="form-field"><span data-i18n="form.type">Type</span><select id="plugin-type" name="type" required><option value="plugin" data-i18n="types.plugin">Plugin</option><option value="script" data-i18n="types.script">Script</option><option value="preset" data-i18n="types.preset">Preset</option><option value="cep-extension" data-i18n="types.cep-extension">CEP Extension</option><option value="installer" data-i18n="types.installer">Installer</option></select></label>
+                <label class="form-field span-2"><span data-i18n="form.description">Description</span><textarea id="plugin-description" name="description" required rows="3" data-i18n-placeholder="form.descriptionPlaceholder" placeholder="Describe what this resource does"></textarea><small data-i18n="form.descriptionHelp">Stored in the catalog and the release manifest.</small></label>
+                <label class="form-field"><span data-i18n="form.imageUrl">Image URL <em data-i18n="form.optional">Optional</em></span><input id="plugin-image-url" name="imageUrl" type="url" autocomplete="off" placeholder="https://"><small data-i18n="form.imageHelp">HTTPS direct image URL, shown as a square thumbnail.</small></label>
+                <div class="image-preview-wrap" id="image-preview-wrap"><div class="image-preview-fallback" id="image-preview-fallback" aria-hidden="true">✦</div><img id="image-preview" alt="" hidden></div>
+                <label class="form-field span-2"><span data-i18n="form.tags">Tags <em data-i18n="form.optional">Optional</em></span><input id="plugin-tags" name="tags" autocomplete="off" data-i18n-placeholder="form.tagsPlaceholder" placeholder="animation, workflow"><small data-i18n="form.tagsHelp">Separate tags with commas.</small></label>
+              </div>
+            </section>
+
+            <section class="form-section release-form-section" id="release-form-section" aria-labelledby="release-heading">
+              <div class="form-section-heading"><span>02</span><div><h3 id="release-heading" data-i18n="form.release">Release</h3><p data-i18n="form.releaseHint">The archive and the compatibility you have actually tested.</p></div></div>
+              <div class="existing-releases" id="existing-releases" hidden><div class="subsection-heading"><div><strong data-i18n="form.existingReleases">Existing releases</strong><small data-i18n="form.existingReleasesHelp">Historical archives are kept until you explicitly manage them.</small></div></div><div id="release-records"></div></div>
+              <div class="form-grid">
+                <label class="form-field"><span data-i18n="form.version">Version</span><input id="release-version" name="version" autocomplete="off" placeholder="1.0.0"><small data-i18n="form.versionHelp">Use semantic versioning where possible.</small></label>
+                <label class="form-field"><span data-i18n="form.archive">ZIP archive</span><input id="release-zip" name="zip" type="file" accept=".zip,application/zip"><small id="archive-file-help" data-i18n="form.archiveHelp">Select a non-empty ZIP archive.</small></label>
+                <div class="form-field span-2"><span data-i18n="form.aeVersions">Verified After Effects versions</span><div class="tag-editor"><div class="tag-list" id="ae-version-tags"></div><input id="ae-version-input" autocomplete="off" data-i18n-placeholder="form.aePlaceholder" placeholder="e.g. 2025"><button type="button" class="text-button" id="add-ae-version" data-i18n="form.add">Add</button></div><small data-i18n="form.aeHelp">Only add versions that were manually tested. An empty list means unverified.</small></div>
+                <label class="form-field span-2"><span data-i18n="form.releaseNotes">Release notes <em data-i18n="form.optional">Optional</em></span><textarea id="release-notes" rows="3" data-i18n-placeholder="form.releaseNotesPlaceholder" placeholder="What changed in this release?"></textarea></label>
+                <fieldset class="timestamp-fieldset span-2"><legend data-i18n="form.timestamps">Timestamps</legend><div class="timestamp-options"><label><input type="radio" name="timestamp-mode" value="automatic" checked><span data-i18n="form.automatic">Automatic</span></label><label><input type="radio" name="timestamp-mode" value="manual"><span data-i18n="form.manual">Manual</span></label></div><div class="manual-timestamps" id="manual-timestamps" hidden><label class="form-field"><span data-i18n="form.createdAt">Created</span><input id="created-at" type="datetime-local"></label><label class="form-field"><span data-i18n="form.updatedAt">Updated</span><input id="updated-at" type="datetime-local"></label></div></fieldset>
+              </div>
+              <fieldset class="timestamp-fieldset edit-timestamps" id="edit-timestamps" hidden><legend data-i18n="form.timestamps">Timestamps</legend><div class="timestamp-options"><label><input type="radio" name="edit-timestamp-mode" value="automatic" checked><span data-i18n="form.automatic">Automatic</span></label><label><input type="radio" name="edit-timestamp-mode" value="manual"><span data-i18n="form.manual">Manual</span></label></div><div class="manual-timestamps" id="edit-manual-timestamps" hidden><label class="form-field"><span data-i18n="form.createdAt">Created</span><input id="edit-created-at" type="datetime-local"></label><label class="form-field"><span data-i18n="form.updatedAt">Updated</span><input id="edit-updated-at" type="datetime-local"></label></div></fieldset>
+              <div class="archive-inspector" id="archive-inspector" hidden>
+                <div class="inspector-header"><div><strong data-i18n="form.inspector">ZIP archive inspector</strong><span id="archive-status" role="status"></span></div><span id="archive-size"></span></div>
+                <div class="manifest-warning" id="manifest-warning" hidden><span>!</span><p data-i18n="form.manifestExists">This archive already contains a root manifest.json. Choose whether to replace it before publishing.</p><label><input type="checkbox" id="replace-manifest"><span data-i18n="form.replaceManifest">Replace existing manifest.json</span></label></div>
+                <div class="archive-tree-wrap"><p data-i18n="form.archiveContents">Archive contents</p><ul id="archive-tree"></ul></div>
+              </div>
+            </section>
+
+            <section class="form-section installation-form-section" id="installation-form-section" aria-labelledby="installation-heading">
+              <div class="form-section-heading"><span>03</span><div><h3 id="installation-heading" data-i18n="form.installation">Installation</h3><p data-i18n="form.installationHint">Map archive contents for the future Windows utility.</p></div></div>
+              <div class="installation-subsection"><div class="subsection-heading"><div><strong data-i18n="form.fileMappings">File mappings</strong><small data-i18n="form.fileMappingsHelp">Every source must exist in the selected ZIP.</small></div><button type="button" class="text-button" id="add-mapping" data-i18n="form.addMapping">+ Add mapping</button></div><div id="mappings-list"></div></div>
+              <div class="installation-subsection"><div class="subsection-heading"><div><strong data-i18n="form.installers">Installers</strong><small data-i18n="form.installersHelp">All installer operations require confirmation in the utility.</small></div><button type="button" class="text-button" id="add-installer" data-i18n="form.addInstaller">+ Add installer</button></div><div id="installers-list"></div></div>
+              <div class="manifest-preview"><div class="subsection-heading"><div><strong data-i18n="form.manifestPreview">Manifest preview</strong><small data-i18n="form.manifestPreviewHelp">This snapshot is written to the root of the final ZIP.</small></div></div><pre id="manifest-preview">{ }</pre></div>
+            </section>
+            <div class="form-error" id="form-error" role="alert" hidden></div>
+          </div>
+          <footer class="dialog-footer"><button class="button button-quiet" type="button" data-close-dialog data-i18n="form.cancel">Cancel</button><button class="button button-primary" id="save-plugin-button" type="submit"><span data-i18n="form.publish">Publish plugin</span><span aria-hidden="true">→</span></button></footer>
+        </form>
+      </dialog>
+
+      <dialog class="confirm-dialog" id="confirm-dialog" aria-labelledby="confirm-title">
+        <div class="confirm-body"><div class="confirm-icon" aria-hidden="true">!</div><h2 id="confirm-title">Confirm action</h2><p id="confirm-message"></p><div class="confirm-actions"><button class="button button-quiet" id="confirm-cancel" type="button" data-i18n="form.cancel">Cancel</button><button class="button button-danger" id="confirm-accept" type="button" data-i18n="form.confirm">Confirm</button></div></div>
+      </dialog>
+
       <footer class="admin-footer container">
-        <span data-i18n="admin.footer">AE Manager administration · Frontend preview</span>
+        <span data-i18n="admin.footer">AE Manager administration · Plugin dashboard</span>
         <span class="footer-secure"><span class="status-dot" aria-hidden="true"></span><span data-i18n="admin.memoryOnly">Tokens stay in browser memory</span></span>
       </footer>
     </div>
