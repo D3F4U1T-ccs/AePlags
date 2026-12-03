@@ -129,8 +129,9 @@ import { buildArchive, inspectZip, readZipText } from "./admin-zip.js";
 
   function humanError(error) {
     if (error instanceof ApiError) {
-      if (error.status === 401 || error.status === 403) return t("form.networkError");
+      if (error.status === 401 || error.status === 403) return error.service === "GitHub" ? t("form.githubPermission") : error.service === "Hugging Face" ? t("form.hfPermission") : t("form.networkError");
       if (error.code === "INVALID_CATALOG") return error.message;
+      if (error.service) return `${error.service}: ${error.message}`;
     }
     return error?.message || t("form.networkError");
   }
@@ -214,7 +215,7 @@ import { buildArchive, inspectZip, readZipText } from "./admin-zip.js";
     const button = $("#admin-form button[type=submit]");
     const status = $("#form-status");
     if (!githubToken || !hfToken) {
-      if (status) status.textContent = t("form.networkError");
+      if (status) status.textContent = t("form.enterBothTokens");
       return;
     }
     setBusy(button, true);
@@ -913,6 +914,14 @@ import { buildArchive, inspectZip, readZipText } from "./admin-zip.js";
   }
 
   function init() {
+    const query = new URLSearchParams(window.location.search);
+    if (query.has("github-token") || query.has("hf-token")) {
+      const cleanUrl = new URL(window.location.href);
+      cleanUrl.searchParams.delete("github-token");
+      cleanUrl.searchParams.delete("hf-token");
+      window.history.replaceState({}, document.title, `${cleanUrl.pathname}${cleanUrl.search}${cleanUrl.hash}`);
+      $("#form-status").textContent = t("admin.urlTokensIgnored");
+    }
     bindPasswordToggles();
     bindFormEvents();
     window.AEManagerI18n.init({ onLanguageChange: () => { bindPasswordToggles(); if (state.catalog) renderDashboard(); if (state.mode === "edit" && state.currentPlugin) renderExistingReleases(state.currentPlugin); syncDialogLabels(); renderMappings(); renderInstallers(); updateManifestPreview(); } });

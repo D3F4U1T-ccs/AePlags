@@ -1,4 +1,4 @@
-import * as hub from "../vendor/huggingface-hub-2.18.1.mjs";
+import * as hub from "../vendor/huggingface-hub-2.18.1.bundle.mjs";
 
 const GITHUB_API = "https://api.github.com";
 const GITHUB_REPO = { owner: "D3F4U1T-ccs", repo: "AePlags", branch: "main" };
@@ -93,17 +93,32 @@ function normalizeCatalog(catalog) {
 }
 
 export async function verifyConnections(githubToken, hfToken) {
-  const githubUserResponse = await githubRequest("/user", githubToken);
-  const githubUser = await githubUserResponse.json();
-  const repositoryResponse = await githubRequest(`/repos/${GITHUB_REPO.owner}/${GITHUB_REPO.repo}`, githubToken);
-  const repository = await repositoryResponse.json();
-  const hfUser = await hub.whoAmI({ accessToken: hfToken });
-  const hfAccess = await hub.checkRepoAccess({ repo: HF_REPO, accessToken: hfToken });
+  let githubUser;
+  let repository;
+  try {
+    const githubUserResponse = await githubRequest("/user", githubToken);
+    githubUser = await githubUserResponse.json();
+    const repositoryResponse = await githubRequest(`/repos/${GITHUB_REPO.owner}/${GITHUB_REPO.repo}`, githubToken);
+    repository = await repositoryResponse.json();
+  } catch (error) {
+    error.service = "GitHub";
+    throw error;
+  }
+  let hfUser;
+  let hfAccess;
   let hfFileCount = 0;
-  const files = await hub.listFiles({ repo: HF_REPO, accessToken: hfToken, recursive: false });
-  for await (const file of files) {
-    hfFileCount += 1;
-    if (hfFileCount >= 1) break;
+  try {
+    hfUser = await hub.whoAmI({ accessToken: hfToken });
+    hfAccess = await hub.checkRepoAccess({ repo: HF_REPO, accessToken: hfToken });
+    const files = await hub.listFiles({ repo: HF_REPO, accessToken: hfToken, recursive: false });
+    for await (const file of files) {
+      hfFileCount += 1;
+      if (hfFileCount >= 1) break;
+    }
+  } catch (error) {
+    const wrapped = new ApiError(error?.message || "Hugging Face request failed.", error?.statusCode || error?.status, "HF_ERROR");
+    wrapped.service = "Hugging Face";
+    throw wrapped;
   }
   return {
     githubUser,
