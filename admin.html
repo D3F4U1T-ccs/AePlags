@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" data-page="admin">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="AE Manager administration access.">
+    <title data-i18n="meta.adminTitle">AE Manager — Admin access</title>
+    <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <script src="js/translations.js" defer></script>
+    <script src="js/admin.js" defer></script>
+  </head>
+  <body>
+    <div class="site-shell admin-page">
+      <header class="site-header container">
+        <a class="brand" href="index.html" data-i18n-aria-label="a11y.home" aria-label="AE Manager home">
+          <img class="brand-mark" src="assets/logo.svg" alt="">
+          <span class="brand-name">AE Manager</span>
+        </a>
+
+        <nav class="primary-nav" aria-label="Primary navigation">
+          <div class="language-switcher" role="group" data-i18n-aria-label="a11y.language" aria-label="Language">
+            <button class="language-button is-active" type="button" data-language="en" aria-pressed="true">EN</button>
+            <span class="language-divider" aria-hidden="true">/</span>
+            <button class="language-button" type="button" data-language="ru" aria-pressed="false">RU</button>
+          </div>
+          <a class="nav-link nav-link-back" href="index.html" data-i18n-aria-label="nav.backHome" aria-label="Back to home"><span aria-hidden="true">←</span><span data-i18n="nav.backHome">Back to home</span></a>
+        </nav>
+      </header>
+
+      <main class="admin-main container">
+        <div class="admin-intro">
+          <div class="admin-lock" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v2"></path></svg>
+          </div>
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span data-i18n="admin.eyebrow">PRIVATE WORKSPACE</span></p>
+          <h1 data-i18n="admin.title">Admin access</h1>
+          <p class="admin-description" data-i18n="admin.description">Connect the project services to manage the public catalog and resource archives.</p>
+          <div class="admin-assurance"><span class="assurance-mark">✓</span><span data-i18n="admin.privateNote">Private administrator credentials only</span></div>
+        </div>
+
+        <section class="access-panel" aria-labelledby="access-title">
+          <div class="panel-header">
+            <div>
+              <p class="panel-kicker" data-i18n="admin.panelKicker">SERVICE CONNECTION</p>
+              <h2 id="access-title" data-i18n="admin.panelTitle">Connect your workspace</h2>
+            </div>
+            <span class="phase-badge" data-i18n="admin.phaseBadge">PHASE 1</span>
+          </div>
+
+          <div class="phase-notice" role="note">
+            <span class="notice-icon" aria-hidden="true">i</span>
+            <p data-i18n="admin.phaseNotice">API connection is planned for the next phase. Nothing is sent or saved in this frontend preview.</p>
+          </div>
+
+          <form id="admin-form" novalidate>
+            <div class="field-group">
+              <label for="github-token" data-i18n="admin.githubLabel">GitHub Personal Access Token</label>
+              <div class="input-wrap">
+                <input id="github-token" name="github-token" type="password" autocomplete="off" spellcheck="false" data-i18n-placeholder="admin.githubPlaceholder" placeholder="Paste your GitHub token">
+                <button class="password-toggle" type="button" data-password-toggle="github-token" aria-controls="github-token" aria-pressed="false">
+                  <svg class="eye-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-5 9.5-5 9.5 5 9.5 5-3.5 5-9.5 5-9.5-5-9.5-5Z"></path><circle cx="12" cy="12" r="2.5"></circle></svg>
+                  <span data-toggle-label data-show-key="admin.show" data-hide-key="admin.hide">Show</span>
+                </button>
+              </div>
+              <p class="field-help" data-i18n="admin.githubHelp">Used to manage the GitHub repository and update <code>plugins.json</code>.</p>
+            </div>
+
+            <div class="field-group">
+              <label for="hf-token" data-i18n="admin.hfLabel">Hugging Face Access Token</label>
+              <div class="input-wrap">
+                <input id="hf-token" name="hf-token" type="password" autocomplete="off" spellcheck="false" data-i18n-placeholder="admin.hfPlaceholder" placeholder="Paste your Hugging Face token">
+                <button class="password-toggle" type="button" data-password-toggle="hf-token" aria-controls="hf-token" aria-pressed="false">
+                  <svg class="eye-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-5 9.5-5 9.5 5 9.5 5-3.5 5-9.5 5-9.5-5-9.5-5Z"></path><circle cx="12" cy="12" r="2.5"></circle></svg>
+                  <span data-toggle-label data-show-key="admin.show" data-hide-key="admin.hide">Show</span>
+                </button>
+              </div>
+              <p class="field-help" data-i18n="admin.hfHelp">Used to upload and manage ZIP archives in the project's Hugging Face Dataset.</p>
+            </div>
+
+            <button class="button button-primary button-full" type="submit">
+              <span data-i18n="admin.connect">Connect / Continue</span>
+              <span class="button-arrow" aria-hidden="true">→</span>
+            </button>
+            <p class="form-status" id="form-status" role="status" aria-live="polite" data-i18n="admin.formNotice">Connection validation will be available in Phase 2.</p>
+          </form>
+        </section>
+      </main>
+
+      <footer class="admin-footer container">
+        <span data-i18n="admin.footer">AE Manager administration · Frontend preview</span>
+        <span class="footer-secure"><span class="status-dot" aria-hidden="true"></span><span data-i18n="admin.memoryOnly">Tokens stay in browser memory</span></span>
+      </footer>
+    </div>
+  </body>
+</html>

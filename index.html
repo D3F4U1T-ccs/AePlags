@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" data-page="home">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="AE Manager — a simple way to manage your After Effects resources.">
+    <title data-i18n="meta.homeTitle">AE Manager — Manage your AE. Your way.</title>
+    <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/translations.js" defer></script>
+    <script src="js/main.js" defer></script>
+  </head>
+  <body>
+    <div class="site-shell home-page">
+      <header class="site-header container">
+        <a class="brand" href="index.html" data-i18n-aria-label="a11y.home" aria-label="AE Manager home">
+          <img class="brand-mark" src="assets/logo.svg" alt="">
+          <span class="brand-name">AE Manager</span>
+        </a>
+
+        <nav class="primary-nav" aria-label="Primary navigation">
+          <div class="language-switcher" role="group" data-i18n-aria-label="a11y.language" aria-label="Language">
+            <button class="language-button is-active" type="button" data-language="en" aria-pressed="true">EN</button>
+            <span class="language-divider" aria-hidden="true">/</span>
+            <button class="language-button" type="button" data-language="ru" aria-pressed="false">RU</button>
+          </div>
+          <a class="nav-link" href="admin.html" data-i18n="nav.admin">Admin</a>
+        </nav>
+      </header>
+
+      <main class="hero container">
+        <section class="hero-copy" aria-labelledby="hero-title">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span data-i18n="hero.eyebrow">AFTER EFFECTS TOOLKIT</span></p>
+          <h1 id="hero-title" data-i18n="hero.title">Manage your AE.<br><em>Your way.</em></h1>
+          <p class="hero-description" data-i18n="hero.description">A simple way to manage your After Effects plugins, scripts and presets. Download once, install anywhere.</p>
+          <div class="hero-actions">
+            <button class="button button-primary" id="download-button" type="button" aria-describedby="download-status">
+              <span data-i18n="hero.download">Download Utility</span>
+              <svg class="button-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v7m0 0 2.5-2.5M8 9.5 5.5 7M3 12.5h10" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"></path></svg>
+            </button>
+            <div class="compatibility">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span data-i18n="hero.compatibility">Windows · After Effects</span>
+            </div>
+          </div>
+          <p class="action-status" id="download-status" role="status" aria-live="polite" data-i18n="hero.comingSoon">Coming soon — the utility is being prepared.</p>
+        </section>
+
+        <section class="product-visual" data-i18n-aria-label="a11y.preview" aria-label="AE Manager utility preview">
+          <div class="visual-orbit visual-orbit-one" aria-hidden="true"></div>
+          <div class="visual-orbit visual-orbit-two" aria-hidden="true"></div>
+          <div class="utility-window">
+            <div class="utility-window-topbar">
+              <div class="window-brand"><img src="assets/logo.svg" alt=""><span>AE Manager</span></div>
+              <span class="window-version">v0.1</span>
+            </div>
+            <div class="utility-window-body">
+              <div class="preview-heading">
+                <div>
+                  <span class="preview-kicker" data-i18n="preview.library">RESOURCE LIBRARY</span>
+                  <strong data-i18n="preview.title">Your toolkit, in one place.</strong>
+                </div>
+                <span class="preview-count">03</span>
+              </div>
+              <div class="resource-list">
+                <div class="resource-row"><span class="resource-icon resource-icon-purple">✦</span><span><b data-i18n="preview.motionTools">Motion Tools</b><small data-i18n="preview.scripts">Scripts · 24 MB</small></span><span class="resource-check">✓</span></div>
+                <div class="resource-row"><span class="resource-icon resource-icon-blue">◈</span><span><b data-i18n="preview.typePresets">Type Presets</b><small data-i18n="preview.presets">Presets · 86 MB</small></span><span class="resource-check">✓</span></div>
+                <div class="resource-row is-muted"><span class="resource-icon resource-icon-amber">⌁</span><span><b data-i18n="preview.colorToolkit">Color Toolkit</b><small data-i18n="preview.plugin">Plugin · 142 MB</small></span><span class="resource-arrow">→</span></div>
+              </div>
+              <div class="preview-footer"><span><span class="status-dot" aria-hidden="true"></span><span data-i18n="preview.ready">Ready to install</span></span><span data-i18n="preview.version">AE 2024 · 2025</span></div>
+            </div>
+          </div>
+          <div class="visual-caption"><span class="caption-line" aria-hidden="true"></span><span data-i18n="preview.caption">One catalog. Every setup.</span></div>
+        </section>
+      </main>
+
+      <footer class="site-footer container" id="telegram-placeholder">
+        <p>© <span id="copyright-year">2026</span> AE Manager</p>
+        <a class="footer-contact"  href="https://t.me/defaults_tgs" data-placeholder-link>
+          <span data-i18n="footer.telegram">Telegram contact</span>
+          <span class="footer-contact-note" data-i18n="footer.placeholder">URL to be configured</span>
+        </a>
+        <p class="footer-note" data-i18n="footer.note">Built for focused workflows.</p>
+      </footer>
+    </div>
+  </body>
+</html>
+ 
