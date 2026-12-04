@@ -4,6 +4,7 @@ const GITHUB_API = "https://api.github.com";
 const GITHUB_REPO = { owner: "D3F4U1T-ccs", repo: "AePlags", branch: "main" };
 const HF_REPO = { type: "dataset", name: "Crynixx/AePlags" };
 const HF_REPO_NAME = "Crynixx/AePlags";
+const RESOURCE_TYPES = ["plugin", "script", "preset", "pack", "installer"];
 let catalogWriteQueue = Promise.resolve();
 
 const debugLog = (message, details) => window.AEManagerDebug?.log(message, details);
@@ -26,7 +27,7 @@ async function readErrorMessage(response) {
     if (typeof body?.message === "string") return body.message;
     if (typeof body?.error === "string") return body.error;
   } catch (error) {
-    // The response was not JSON; the status remains useful to the caller.
+    // The status remains useful when a service returns a non-JSON response.
   }
   return `${response.status} ${response.statusText || "Request failed"}`;
 }
@@ -52,8 +53,9 @@ async function githubRequest(path, token, options = {}) {
   debugLog("GitHub response received", { method: options.method || "GET", path, status: response.status, ok: response.ok, elapsedMs: Math.round(performance.now() - startedAt) });
   if (!response.ok) {
     const message = await readErrorMessage(response);
+    const code = response.status === 404 ? "NOT_FOUND" : response.status === 409 ? "CONFLICT" : undefined;
     debugError("GitHub request failed", { method: options.method || "GET", path, status: response.status, message });
-    throw new ApiError(message, response.status, response.status === 404 ? "NOT_FOUND" : undefined);
+    throw new ApiError(message, response.status, code);
   }
   return response;
 }
@@ -68,9 +70,7 @@ function encodeBase64Utf8(value) {
   const bytes = new TextEncoder().encode(value);
   let binary = "";
   const chunkSize = 0x8000;
-  for (let index = 0; index < bytes.length; index += chunkSize) {
-    binary += String.fromCharCode(...bytes.subarray(index, index + chunkSize));
-  }
+  for (let index = 0; index < bytes.length; index += chunkSize) binary += String.fromCharCode(...bytes.subarray(index, index + chunkSize));
   return btoa(binary);
 }
 
@@ -79,33 +79,102 @@ function isIsoDate(value) {
 }
 
 function isSafeCatalogPath(value) {
-  return typeof value === "string" && value.length > 0 && !value.startsWith("/") && !/^[A-Za-z]:/.test(value) && !value.split("/").some((part) => part === ".." || part === "");
+  return typeof value === "string" && value.length > 0 && !value.startsWith("/") && !/^[A-Za-z]:/.test(value) && !value.split("/").some((part) => !part || part === "." || part === "..");
 }
 
-function normalizeCatalog(catalog) {
-  if (!catalog || typeof catalog !== "object" || catalog.schemaVersion !== 1 || !Array.isArray(catalog.plugins)) {
-    throw new ApiError("plugins.json must contain schemaVersion 1 and a plugins array.", 422, "INVALID_CATALOG");
-  }
-  const ids = new Set();
-  for (const plugin of catalog.plugins) {
-    if (!plugin || typeof plugin !== "object" || typeof plugin.id !== "string" || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(plugin.id) || ids.has(plugin.id)) throw new ApiError("plugins.json contains an invalid or duplicate plugin ID.", 422, "INVALID_CATALOG");
-    if (typeof plugin.name !== "string" || typeof plugin.description !== "string" || !["plugin", "script", "preset", "cep-extension", "installer"].includes(plugin.type)) throw new ApiError("plugins.json contains an invalid plugin entry.", 422, "INVALID_CATALOG");
-    if (plugin.imageUrl !== null && plugin.imageUrl !== undefined && typeof plugin.imageUrl !== "string") throw new ApiError("plugins.json contains an invalid imageUrl.", 422, "INVALID_CATALOG");
-    if (plugin.tags !== undefined && (!Array.isArray(plugin.tags) || plugin.tags.some((tag) => typeof tag !== "string"))) throw new ApiError("plugins.json contains invalid tags.", 422, "INVALID_CATALOG");
-    if (!Array.isArray(plugin.releases)) throw new ApiError("plugins.json contains an invalid releases array.", 422, "INVALID_CATALOG");
-    const releasePaths = new Set();
-    for (const release of plugin.releases) {
-      if (!release || typeof release.version !== "string" || !Number.isFinite(Number(release.sizeBytes)) || Number(release.sizeBytes) < 0 || !isSafeCatalogPath(release.archivePath) || releasePaths.has(release.archivePath)) throw new ApiError("plugins.json contains an invalid release entry.", 422, "INVALID_CATALOG");
-      if (!Array.isArray(release.aeVersions) || release.aeVersions.some((version) => typeof version !== "string")) throw new ApiError("plugins.json contains invalid After Effects compatibility data.", 422, "INVALID_CATALOG");
-      releasePaths.add(release.archivePath);
-    }
-    ids.add(plugin.id);
-  }
+function nextReleaseId(releases) {
+  const maximum = (releases || []).reduce((max, release) => {
+    const value = Number(String(release?.releaseId || "").replace(/^r/i, ""));
+    return Number.isFinite(value) ? Math.max(max, value) : max;
+  }, 0);
+  return `r${String(maximum + 1).padStart(4, "0")}`;
+}
+
+function migrateRelease(release, releases) {
+  const candidate = String(release?.releaseId || "");
+  const releaseId = /^r\d{4,}$/i.test(candidate) && !releases.some((item) => item.releaseId === candidate) ? candidate : nextReleaseId(releases);
+  const createdAt = isIsoDate(release?.createdAt) ? release.createdAt : new Date().toISOString();
+  const updatedAt = isIsoDate(release?.updatedAt) ? release.updatedAt : createdAt;
   return {
-    schemaVersion: 1,
-    updatedAt: typeof catalog.updatedAt === "string" ? catalog.updatedAt : new Date().toISOString(),
-    plugins: catalog.plugins
+    releaseId,
+    sizeBytes: Number.isFinite(Number(release?.sizeBytes)) ? Math.max(0, Number(release.sizeBytes)) : 0,
+    archivePath: release?.archivePath,
+    downloadUrl: typeof release?.downloadUrl === "string" ? release.downloadUrl : null,
+    manifestFile: typeof release?.manifestFile === "string" ? release.manifestFile : "manifest.json",
+    createdAt,
+    updatedAt
   };
+}
+
+export function migrateCatalogV1ToV2(source) {
+  const now = new Date().toISOString();
+  const usedIds = new Set();
+  const plugins = (Array.isArray(source?.plugins) ? source.plugins : []).map((legacy) => {
+    const id = String(legacy?.id || "").trim();
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id) || usedIds.has(id)) throw new ApiError("The legacy catalog contains an invalid or duplicate resource ID.", 422, "INVALID_CATALOG");
+    usedIds.add(id);
+    const legacyReleases = Array.isArray(legacy.releases) ? legacy.releases : [];
+    const releases = [];
+    for (const release of legacyReleases) {
+      const migrated = migrateRelease(release, releases);
+      if (!isSafeCatalogPath(migrated.archivePath)) throw new ApiError("The legacy catalog contains an unsafe archive path.", 422, "INVALID_CATALOG");
+      releases.push(migrated);
+    }
+    const latestReleaseId = releases.some((release) => release.releaseId === legacy.latestReleaseId)
+      ? legacy.latestReleaseId
+      : releases.at(-1)?.releaseId || null;
+    return {
+      id,
+      name: typeof legacy.name === "string" ? legacy.name : id,
+      type: legacy.type === "cep-extension" ? "plugin" : RESOURCE_TYPES.includes(legacy.type) ? legacy.type : "plugin",
+      description: typeof legacy.description === "string" ? legacy.description : "",
+      imageUrl: typeof legacy.imageUrl === "string" ? legacy.imageUrl : null,
+      createdAt: isIsoDate(legacy.createdAt) ? legacy.createdAt : now,
+      updatedAt: isIsoDate(legacy.updatedAt) ? legacy.updatedAt : now,
+      latestReleaseId,
+      releases
+    };
+  });
+  return { schemaVersion: 2, updatedAt: isIsoDate(source?.updatedAt) ? source.updatedAt : now, plugins };
+}
+
+function normalizeCatalogV2(catalog) {
+  if (!catalog || typeof catalog !== "object" || catalog.schemaVersion !== 2 || !Array.isArray(catalog.plugins)) throw new ApiError("plugins.json must contain schemaVersion 2 and a plugins array.", 422, "INVALID_CATALOG");
+  const ids = new Set();
+  const now = new Date().toISOString();
+  const plugins = catalog.plugins.map((resource) => {
+    if (!resource || typeof resource !== "object" || typeof resource.id !== "string" || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(resource.id) || ids.has(resource.id)) throw new ApiError("plugins.json contains an invalid or duplicate resource ID.", 422, "INVALID_CATALOG");
+    if (typeof resource.name !== "string" || !RESOURCE_TYPES.includes(resource.type)) throw new ApiError("plugins.json contains an invalid resource entry.", 422, "INVALID_CATALOG");
+    if (resource.imageUrl !== null && resource.imageUrl !== undefined && typeof resource.imageUrl !== "string") throw new ApiError("plugins.json contains an invalid imageUrl.", 422, "INVALID_CATALOG");
+    if (!Array.isArray(resource.releases)) throw new ApiError("plugins.json contains an invalid releases array.", 422, "INVALID_CATALOG");
+    const releaseIds = new Set();
+    const releases = resource.releases.map((release) => {
+      if (!release || !/^r\d{4,}$/.test(String(release.releaseId || "")) || releaseIds.has(release.releaseId) || !Number.isFinite(Number(release.sizeBytes)) || Number(release.sizeBytes) < 0 || !isSafeCatalogPath(release.archivePath) || !isIsoDate(release.createdAt) || !isIsoDate(release.updatedAt)) throw new ApiError("plugins.json contains an invalid release entry.", 422, "INVALID_CATALOG");
+      releaseIds.add(release.releaseId);
+      return { ...release, manifestFile: typeof release.manifestFile === "string" ? release.manifestFile : "manifest.json", downloadUrl: typeof release.downloadUrl === "string" ? release.downloadUrl : null };
+    });
+    ids.add(resource.id);
+    return {
+      id: resource.id,
+      name: resource.name,
+      type: resource.type,
+      description: typeof resource.description === "string" ? resource.description : "",
+      imageUrl: resource.imageUrl || null,
+      createdAt: isIsoDate(resource.createdAt) ? resource.createdAt : now,
+      updatedAt: isIsoDate(resource.updatedAt) ? resource.updatedAt : now,
+      latestReleaseId: releases.some((release) => release.releaseId === resource.latestReleaseId) ? resource.latestReleaseId : releases.at(-1)?.releaseId || null,
+      releases
+    };
+  });
+  return { schemaVersion: 2, updatedAt: isIsoDate(catalog.updatedAt) ? catalog.updatedAt : now, plugins };
+}
+
+export function normalizeCatalog(catalog) {
+  return normalizeCatalogV2(catalog);
+}
+
+export function allocateReleaseId(resource) {
+  return nextReleaseId(resource?.releases || []);
 }
 
 export async function verifyConnections(githubToken, hfToken) {
@@ -115,81 +184,51 @@ export async function verifyConnections(githubToken, hfToken) {
   try {
     const githubUserResponse = await githubRequest("/user", githubToken);
     githubUser = await githubUserResponse.json();
-    debugLog("GitHub identity verified", { received: Boolean(githubUser) });
     const repositoryResponse = await githubRequest(`/repos/${GITHUB_REPO.owner}/${GITHUB_REPO.repo}`, githubToken);
     repository = await repositoryResponse.json();
-    debugLog("GitHub repository access verified", { repository: `${GITHUB_REPO.owner}/${GITHUB_REPO.repo}`, canWrite: Boolean(repository.permissions?.push || repository.permissions?.admin) });
   } catch (error) {
     error.service = "GitHub";
     debugError("GitHub verification failed", { status: error?.status, message: error?.message });
     throw error;
   }
-  let hfUser;
-  let hfAccess;
-  let hfFileCount = 0;
   try {
-    hfUser = await hub.whoAmI({ accessToken: hfToken });
-    debugLog("Hugging Face identity verified", { received: Boolean(hfUser) });
-    hfAccess = await hub.checkRepoAccess({ repo: HF_REPO, accessToken: hfToken });
-    debugLog("Hugging Face repository access verified", { repository: HF_REPO_NAME });
+    const hfUser = await hub.whoAmI({ accessToken: hfToken });
+    const hfAccess = await hub.checkRepoAccess({ repo: HF_REPO, accessToken: hfToken });
     const files = await hub.listFiles({ repo: HF_REPO, accessToken: hfToken, recursive: false });
-    for await (const file of files) {
-      hfFileCount += 1;
-      if (hfFileCount >= 1) break;
-    }
-    debugLog("Hugging Face repository listing completed", { atLeastOneFile: hfFileCount > 0 });
+    let hfFileCount = 0;
+    for await (const file of files) { hfFileCount += 1; if (hfFileCount >= 1) break; }
+    debugLog("Connection verification succeeded", { github: Boolean(githubUser), huggingFace: Boolean(hfUser), hfFileCount });
+    return { githubUser, githubRepository: repository, hfUser, hfAccess, hfFileCount, githubWriteHint: Boolean(repository.permissions?.push || repository.permissions?.admin) };
   } catch (error) {
     const wrapped = new ApiError(error?.message || "Hugging Face request failed.", error?.statusCode || error?.status, "HF_ERROR");
     wrapped.service = "Hugging Face";
-    debugError("Hugging Face verification failed", { status: wrapped.status, message: wrapped.message });
     throw wrapped;
   }
-  debugLog("Connection verification succeeded");
-  return {
-    githubUser,
-    githubRepository: repository,
-    hfUser,
-    hfAccess,
-    hfFileCount,
-    githubWriteHint: Boolean(repository.permissions?.push || repository.permissions?.admin)
-  };
 }
 
 export async function loadCatalog(token) {
-  debugLog("Catalog load started", { repository: `${GITHUB_REPO.owner}/${GITHUB_REPO.repo}`, file: "plugins.json" });
   try {
     const response = await githubRequest(`/repos/${GITHUB_REPO.owner}/${GITHUB_REPO.repo}/contents/plugins.json?ref=${encodeURIComponent(GITHUB_REPO.branch)}`, token);
     const payload = await response.json();
-    const catalog = normalizeCatalog(JSON.parse(decodeBase64Utf8(payload.content || "")));
-    debugLog("Catalog loaded and validated", { resourceCount: catalog.plugins.length, hasSha: Boolean(payload.sha) });
-    return { catalog, sha: payload.sha || null, exists: true };
-  } catch (error) {
-    if (error instanceof ApiError && error.code === "NOT_FOUND") {
-      debugLog("Catalog file does not exist; using empty catalog");
-      return { catalog: { schemaVersion: 1, updatedAt: new Date().toISOString(), plugins: [] }, sha: null, exists: false };
+    const raw = JSON.parse(decodeBase64Utf8(payload.content || ""));
+    if (raw?.schemaVersion === 1) {
+      const migrated = migrateCatalogV1ToV2(raw);
+      return { catalog: migrated, sha: payload.sha || null, exists: true, needsMigration: true, legacyCatalog: raw, migrationPreview: { resourceCount: migrated.plugins.length, releaseCount: migrated.plugins.reduce((sum, resource) => sum + resource.releases.length, 0) } };
     }
-    debugError("Catalog load failed", { status: error?.status, code: error?.code, message: error?.message });
+    return { catalog: normalizeCatalogV2(raw), sha: payload.sha || null, exists: true, needsMigration: false, migrationPreview: null };
+  } catch (error) {
+    if (error instanceof ApiError && error.code === "NOT_FOUND") return { catalog: { schemaVersion: 2, updatedAt: new Date().toISOString(), plugins: [] }, sha: null, exists: false, needsMigration: false, migrationPreview: null };
     throw error;
   }
 }
 
 export function saveCatalog(token, catalog, sha, message) {
   const write = async () => {
-    debugLog("Catalog write started", { message, hasSha: Boolean(sha), resourceCount: catalog.plugins?.length || 0 });
-    const normalized = normalizeCatalog({ ...catalog, updatedAt: new Date().toISOString() });
-    const body = {
-      message,
-      content: encodeBase64Utf8(`${JSON.stringify(normalized, null, 2)}\n`),
-      branch: GITHUB_REPO.branch
-    };
+    const normalized = normalizeCatalogV2({ ...catalog, updatedAt: new Date().toISOString() });
+    const body = { message, content: encodeBase64Utf8(`${JSON.stringify(normalized, null, 2)}\n`), branch: GITHUB_REPO.branch };
     if (sha) body.sha = sha;
-    const response = await githubRequest(`/repos/${GITHUB_REPO.owner}/${GITHUB_REPO.repo}/contents/plugins.json`, token, {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body)
-    });
+    const response = await githubRequest(`/repos/${GITHUB_REPO.owner}/${GITHUB_REPO.repo}/contents/plugins.json`, token, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
     const payload = await response.json();
-    debugLog("Catalog write succeeded", { hasNewSha: Boolean(payload.content?.sha) });
     return { catalog: normalized, sha: payload.content?.sha || sha || null, commit: payload.commit || null };
   };
   const result = catalogWriteQueue.then(write, write);
@@ -198,47 +237,25 @@ export function saveCatalog(token, catalog, sha, message) {
 }
 
 export async function listArchivePaths(accessToken) {
-  debugLog("Archive path listing started", { repository: HF_REPO_NAME });
   const paths = [];
   const files = await hub.listFiles({ repo: HF_REPO, accessToken, recursive: true });
-  for await (const file of files) {
-    if (file?.path) paths.push(file.path);
-  }
-  debugLog("Archive path listing completed", { count: paths.length });
+  for await (const file of files) if (file?.path) paths.push(file.path);
   return paths;
 }
 
 export async function uploadArchive(accessToken, path, blob, commitTitle, onProgress) {
-  debugLog("Archive upload started", { path, sizeBytes: blob?.size || 0 });
-  const events = await hub.uploadFilesWithProgress({
-    repo: HF_REPO,
-    accessToken,
-    files: [{ path, content: blob }],
-    commitTitle,
-    commitDescription: "Published by AE Manager admin dashboard.",
-    useWebWorkers: false
-  });
+  const events = await hub.uploadFilesWithProgress({ repo: HF_REPO, accessToken, files: [{ path, content: blob }], commitTitle, commitDescription: "Published by AE Manager admin dashboard.", useWebWorkers: false });
   let lastEvent = null;
-  for await (const event of events) {
-    lastEvent = event;
-    debugLog("Archive upload progress", { path, event: typeof event === "string" ? event : event?.status || event?.type || "progress" });
-    onProgress?.(event);
-  }
-  debugLog("Archive upload completed", { path, sizeBytes: blob?.size || 0 });
+  for await (const event of events) { lastEvent = event; onProgress?.(event); }
   return lastEvent;
 }
 
 export async function downloadArchive(accessToken, path) {
-  debugLog("Archive download started", { path });
   const blob = await hub.downloadFile({ repo: HF_REPO, path, accessToken });
   if (!blob) throw new ApiError("The archive was not found in the Hugging Face Dataset.", 404, "NOT_FOUND");
-  debugLog("Archive download completed", { path, sizeBytes: blob.size || 0 });
   return blob;
 }
 
 export async function deleteArchive(accessToken, path) {
-  debugLog("Archive deletion started", { path });
-  const result = await hub.deleteFile({ repo: HF_REPO, accessToken, path });
-  debugLog("Archive deletion completed", { path });
-  return result;
+  return hub.deleteFile({ repo: HF_REPO, accessToken, path });
 }

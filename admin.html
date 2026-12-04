@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="AE Manager administration access.">
-    <title data-i18n="meta.adminTitle">AE Manager — Admin access</title>
+    <meta name="description" content="AE Manager administration workspace.">
+    <title data-i18n="meta.adminTitle">AE Manager — Admin workspace</title>
     <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/admin.css">
@@ -16,207 +16,49 @@
   <body>
     <div class="site-shell admin-page">
       <header class="site-header container">
-        <a class="brand" href="index.html" data-i18n-aria-label="a11y.home" aria-label="AE Manager home">
-          <img class="brand-mark" src="assets/logo.svg" alt="">
-          <span class="brand-name">AE Manager</span>
-        </a>
-
+        <a class="brand" href="index.html" data-i18n-aria-label="a11y.home" aria-label="AE Manager home"><img class="brand-mark" src="assets/logo.svg" alt=""><span class="brand-name">AE Manager</span></a>
         <nav class="primary-nav" aria-label="Primary navigation">
-          <div class="language-switcher" role="group" data-i18n-aria-label="a11y.language" aria-label="Language">
-            <button class="language-button is-active" type="button" data-language="en" aria-pressed="true">EN</button>
-            <span class="language-divider" aria-hidden="true">/</span>
-            <button class="language-button" type="button" data-language="ru" aria-pressed="false">RU</button>
-          </div>
+          <div class="language-switcher" role="group" data-i18n-aria-label="a11y.language" aria-label="Language"><button class="language-button is-active" type="button" data-language="en" aria-pressed="true">EN</button><span class="language-divider" aria-hidden="true">/</span><button class="language-button" type="button" data-language="ru" aria-pressed="false">RU</button></div>
           <a class="nav-link nav-link-back" href="index.html" data-i18n-aria-label="nav.backHome" aria-label="Back to home"><span aria-hidden="true">←</span><span data-i18n="nav.backHome">Back to home</span></a>
         </nav>
       </header>
 
       <main class="admin-main container" id="login-view">
-        <div class="admin-intro">
-          <div class="admin-lock" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v2"></path></svg>
-          </div>
-          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span data-i18n="admin.eyebrow">PRIVATE WORKSPACE</span></p>
-          <h1 data-i18n="admin.title">Admin access</h1>
-          <p class="admin-description" data-i18n="admin.description">Connect the project services to manage the public catalog and resource archives.</p>
-          <div class="admin-assurance"><span class="assurance-mark">✓</span><span data-i18n="admin.privateNote">Private administrator credentials only</span></div>
-        </div>
-
+        <div class="admin-intro"><div class="admin-lock" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v2"></path></svg></div><p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span data-i18n="admin.eyebrow">PRIVATE WORKSPACE</span></p><h1 data-i18n="admin.title">Admin access</h1><p class="admin-description" data-i18n="admin.description">Connect the project services to publish resources with a visual package builder.</p><div class="admin-assurance"><span class="assurance-mark">✓</span><span data-i18n="admin.privateNote">Private administrator credentials only</span></div></div>
         <section class="access-panel" aria-labelledby="access-title">
-          <div class="panel-header">
-            <div>
-              <p class="panel-kicker" data-i18n="admin.panelKicker">SERVICE CONNECTION</p>
-              <h2 id="access-title" data-i18n="admin.panelTitle">Connect your workspace</h2>
-            </div>
-            <span class="phase-badge" data-i18n="admin.phaseBadge">PHASE 2.1</span>
-          </div>
-
-          <div class="phase-notice" role="note">
-            <span class="notice-icon" aria-hidden="true">i</span>
-            <p data-i18n="admin.phaseNotice">Tokens are sent only to GitHub and Hugging Face to verify the configured repositories. They are never saved here.</p>
-          </div>
-
+          <div class="panel-header"><div><p class="panel-kicker" data-i18n="admin.panelKicker">SERVICE CONNECTION</p><h2 id="access-title" data-i18n="admin.panelTitle">Connect your workspace</h2></div><span class="phase-badge">MANIFEST V2</span></div>
+          <div class="phase-notice" role="note"><span class="notice-icon" aria-hidden="true">i</span><p data-i18n="admin.phaseNotice">Tokens are used only in memory and sent only to GitHub and Hugging Face. They are never saved here.</p></div>
           <form id="admin-form" novalidate>
-            <div class="field-group">
-              <label for="github-token" data-i18n="admin.githubLabel">GitHub Personal Access Token</label>
-              <div class="input-wrap">
-                <input id="github-token" name="github-token" type="password" autocomplete="off" spellcheck="false" data-i18n-placeholder="admin.githubPlaceholder" placeholder="Paste your GitHub token">
-                <button class="password-toggle" type="button" data-password-toggle="github-token" aria-controls="github-token" aria-pressed="false">
-                  <svg class="eye-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-5 9.5-5 9.5 5 9.5 5-3.5 5-9.5 5-9.5-5-9.5-5Z"></path><circle cx="12" cy="12" r="2.5"></circle></svg>
-                  <span data-toggle-label data-show-key="admin.show" data-hide-key="admin.hide">Show</span>
-                </button>
-              </div>
-              <p class="field-help" data-i18n="admin.githubHelp">Used to manage the GitHub repository and update <code>plugins.json</code>.</p>
-            </div>
-
-            <div class="field-group">
-              <label for="hf-token" data-i18n="admin.hfLabel">Hugging Face Access Token</label>
-              <div class="input-wrap">
-                <input id="hf-token" name="hf-token" type="password" autocomplete="off" spellcheck="false" data-i18n-placeholder="admin.hfPlaceholder" placeholder="Paste your Hugging Face token">
-                <button class="password-toggle" type="button" data-password-toggle="hf-token" aria-controls="hf-token" aria-pressed="false">
-                  <svg class="eye-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-5 9.5-5 9.5 5 9.5 5-3.5 5-9.5 5-9.5-5-9.5-5Z"></path><circle cx="12" cy="12" r="2.5"></circle></svg>
-                  <span data-toggle-label data-show-key="admin.show" data-hide-key="admin.hide">Show</span>
-                </button>
-              </div>
-              <p class="field-help" data-i18n="admin.hfHelp">Used to upload and manage ZIP archives in the project's Hugging Face Dataset.</p>
-            </div>
-
-            <button class="button button-primary button-full" type="submit">
-              <span data-i18n="admin.connect">Connect / Continue</span>
-              <span class="button-arrow" aria-hidden="true">→</span>
-            </button>
-            <p class="form-status" id="form-status" role="status" aria-live="polite" data-i18n="admin.formNotice">Both services must be verified before the dashboard opens.</p>
+            <div class="field-group"><label for="github-token" data-i18n="admin.githubLabel">GitHub Personal Access Token</label><div class="input-wrap"><input id="github-token" type="password" autocomplete="off" spellcheck="false" data-i18n-placeholder="admin.githubPlaceholder" placeholder="Paste your GitHub token"><button class="password-toggle" type="button" data-password-toggle="github-token" aria-controls="github-token"><span data-toggle-label data-show-key="admin.show" data-hide-key="admin.hide">Show</span></button></div><p class="field-help" data-i18n="admin.githubHelp">Used to read and update plugins.json in the configured repository.</p></div>
+            <div class="field-group"><label for="hf-token" data-i18n="admin.hfLabel">Hugging Face Access Token</label><div class="input-wrap"><input id="hf-token" type="password" autocomplete="off" spellcheck="false" data-i18n-placeholder="admin.hfPlaceholder" placeholder="Paste your Hugging Face token"><button class="password-toggle" type="button" data-password-toggle="hf-token" aria-controls="hf-token"><span data-toggle-label data-show-key="admin.show" data-hide-key="admin.hide">Show</span></button></div><p class="field-help" data-i18n="admin.hfHelp">Used to upload ZIP archives to the configured Dataset.</p></div>
+            <button class="button button-primary button-full" type="submit"><span data-i18n="admin.connect">Connect / Continue</span><span class="button-arrow" aria-hidden="true">→</span></button><p class="form-status" id="form-status" role="status" aria-live="polite" data-i18n="admin.formNotice">Both services must be verified before the dashboard opens.</p>
           </form>
-          <details class="debug-panel" id="debug-panel">
-            <summary data-i18n="debug.title">Diagnostics log</summary>
-            <p data-i18n="debug.description">Safe technical events only. Access tokens are never displayed.</p>
-            <div class="debug-log" id="debug-log" role="log" aria-live="polite"></div>
-            <button class="text-button debug-clear" id="clear-debug" type="button" data-i18n="debug.clear">Clear log</button>
-          </details>
+          <details class="debug-panel"><summary data-i18n="debug.title">Diagnostics log</summary><p data-i18n="debug.description">Safe technical events only. Access tokens are never displayed.</p><div class="debug-log" id="debug-log" role="log" aria-live="polite"></div><button class="text-button debug-clear" id="clear-debug" type="button" data-i18n="debug.clear">Clear log</button></details>
         </section>
       </main>
 
       <main class="dashboard-view container" id="dashboard-view" hidden>
-        <header class="dashboard-header">
-          <div>
-            <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span data-i18n="dashboard.eyebrow">RESOURCE CONTROL</span></p>
-            <h1 data-i18n="dashboard.title">Plugin catalog</h1>
-            <p class="dashboard-description" data-i18n="dashboard.description">Manage the resources published to the AE Manager utility.</p>
-          </div>
-          <div class="dashboard-connection-area">
-            <div class="connection-pills" aria-label="Service connection status">
-              <span class="connection-pill"><span class="connection-indicator is-connected" aria-hidden="true"></span><span data-i18n="dashboard.github">GitHub</span><b id="github-status" data-i18n="dashboard.connected">Connected</b></span>
-              <span class="connection-pill"><span class="connection-indicator is-connected" aria-hidden="true"></span><span data-i18n="dashboard.huggingFace">Hugging Face</span><b id="hf-status" data-i18n="dashboard.connected">Connected</b></span>
-            </div>
-            <button class="button button-quiet button-small" id="disconnect-button" type="button" data-i18n="dashboard.disconnect">Disconnect</button>
-          </div>
-        </header>
-
-        <section class="stats-grid" aria-label="Catalog statistics">
-          <article class="stat-card"><span class="stat-label" data-i18n="dashboard.statResources">Total resources</span><strong data-stat="resources">—</strong></article>
-          <article class="stat-card"><span class="stat-label" data-i18n="dashboard.statPlugins">Plugins</span><strong data-stat="plugin">—</strong></article>
-          <article class="stat-card"><span class="stat-label" data-i18n="dashboard.statScripts">Scripts</span><strong data-stat="script">—</strong></article>
-          <article class="stat-card"><span class="stat-label" data-i18n="dashboard.statPresets">Presets</span><strong data-stat="preset">—</strong></article>
-          <article class="stat-card"><span class="stat-label" data-i18n="dashboard.statExtensions">Extensions</span><strong data-stat="cep-extension">—</strong></article>
-          <article class="stat-card"><span class="stat-label" data-i18n="dashboard.statInstallers">Installer entries</span><strong data-stat="installer">—</strong></article>
-        </section>
-
-        <section class="catalog-section" aria-labelledby="catalog-heading">
-          <div class="catalog-toolbar">
-            <div class="toolbar-heading">
-              <div>
-                <p class="panel-kicker" data-i18n="dashboard.catalogKicker">PUBLIC CATALOG</p>
-                <h2 id="catalog-heading" data-i18n="dashboard.catalogTitle">Available resources</h2>
-              </div>
-              <button class="button button-primary button-small" id="add-plugin-button" type="button"><span aria-hidden="true">+</span><span data-i18n="dashboard.addPlugin">Add Plugin</span></button>
-            </div>
-            <div class="toolbar-controls">
-              <label class="search-control"><span class="sr-only" data-i18n="dashboard.searchLabel">Search resources</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 5 5"></path></svg><input id="catalog-search" type="search" data-i18n-placeholder="dashboard.searchPlaceholder" placeholder="Search resources"></label>
-              <select id="type-filter" aria-label="Filter by type"><option value="all" data-i18n="dashboard.filterAllTypes">All types</option><option value="plugin" data-i18n="types.plugin">Plugin</option><option value="script" data-i18n="types.script">Script</option><option value="preset" data-i18n="types.preset">Preset</option><option value="cep-extension" data-i18n="types.cep-extension">CEP Extension</option><option value="installer" data-i18n="types.installer">Installer</option></select>
-              <select id="ae-filter" aria-label="Filter by After Effects version"><option value="all" data-i18n="dashboard.filterAllVersions">All AE versions</option></select>
-              <select id="sort-filter" aria-label="Sort resources"><option value="updated" data-i18n="dashboard.sortUpdated">Recently updated</option><option value="created" data-i18n="dashboard.sortCreated">Recently created</option><option value="name" data-i18n="dashboard.sortName">Name</option><option value="version" data-i18n="dashboard.sortVersion">Latest version</option><option value="size" data-i18n="dashboard.sortSize">Archive size</option></select>
-              <div class="view-toggle" role="group" data-i18n-aria-label="dashboard.viewLabel" aria-label="Catalog view">
-                <button class="view-button is-active" id="cards-view-button" type="button" data-view="cards" aria-pressed="true"><span aria-hidden="true">▦</span><span data-i18n="dashboard.cards">Cards</span></button>
-                <button class="view-button" id="list-view-button" type="button" data-view="list" aria-pressed="false"><span aria-hidden="true">☷</span><span data-i18n="dashboard.list">List</span></button>
-              </div>
-              <button class="icon-button" id="refresh-button" type="button" data-i18n-aria-label="dashboard.refresh" aria-label="Refresh catalog"><span aria-hidden="true">↻</span></button>
-            </div>
-          </div>
-
-          <div class="dashboard-alert" id="dashboard-alert" role="status" aria-live="polite" hidden></div>
-          <div class="catalog-loading" id="catalog-loading" hidden><span class="loading-spinner" aria-hidden="true"></span><span data-i18n="dashboard.loading">Loading catalog…</span></div>
-
-          <div class="empty-state" id="empty-state" hidden>
-            <div class="empty-icon" aria-hidden="true">✦</div>
-            <h3 data-i18n="dashboard.emptyTitle">Your catalog is empty</h3>
-            <p data-i18n="dashboard.emptyDescription">Add the first resource to create a catalog entry and publish its first release.</p>
-            <button class="button button-primary button-small" id="empty-add-button" type="button" data-i18n="dashboard.addFirst">Add your first plugin</button>
-          </div>
-
-          <div class="plugin-grid" id="catalog-grid"></div>
-          <div class="plugin-list" id="catalog-list" hidden></div>
-        </section>
+        <header class="dashboard-header"><div><p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span data-i18n="dashboard.eyebrow">RESOURCE CONTROL</span></p><h1 data-i18n="dashboard.title">Resource publishing</h1><p class="dashboard-description" data-i18n="dashboard.description">Build a package visually, then publish a ready-to-install archive.</p></div><div class="dashboard-connection-area"><div class="connection-pills"><span class="connection-pill"><span class="connection-indicator is-connected"></span><span data-i18n="dashboard.github">GitHub</span><b data-i18n="dashboard.connected">Connected</b></span><span class="connection-pill"><span class="connection-indicator is-connected"></span><span data-i18n="dashboard.huggingFace">Hugging Face</span><b data-i18n="dashboard.connected">Connected</b></span></div><button class="button button-quiet button-small" id="disconnect-button" type="button" data-i18n="dashboard.disconnect">Disconnect</button></div></header>
+        <section class="stats-grid" aria-label="Catalog statistics"><article class="stat-card"><span data-i18n="dashboard.statResources">Resources</span><strong data-stat="resources">—</strong></article><article class="stat-card"><span data-i18n="types.plugin">Plugins</span><strong data-stat="plugin">—</strong></article><article class="stat-card"><span data-i18n="types.script">Scripts</span><strong data-stat="script">—</strong></article><article class="stat-card"><span data-i18n="types.preset">Presets</span><strong data-stat="preset">—</strong></article><article class="stat-card"><span data-i18n="types.pack">Packs</span><strong data-stat="pack">—</strong></article><article class="stat-card"><span data-i18n="types.installer">Installers</span><strong data-stat="installer">—</strong></article></section>
+        <section class="catalog-section" aria-labelledby="catalog-heading"><div class="catalog-toolbar"><div class="toolbar-heading"><div><p class="panel-kicker" data-i18n="dashboard.catalogKicker">PUBLIC CATALOG</p><h2 id="catalog-heading" data-i18n="dashboard.catalogTitle">Available resources</h2></div><button class="button button-primary button-small" id="add-resource-button" type="button"><span aria-hidden="true">+</span><span data-i18n="dashboard.addResource">Add resource</span></button></div><div class="toolbar-controls"><label class="search-control"><span class="sr-only" data-i18n="dashboard.searchLabel">Search resources</span><span aria-hidden="true">⌕</span><input id="catalog-search" type="search" data-i18n-placeholder="dashboard.searchPlaceholder" placeholder="Search resources"></label><select id="type-filter" aria-label="Filter by type"><option value="all" data-i18n="dashboard.filterAllTypes">All types</option><option value="plugin" data-i18n="types.plugin">Plugin</option><option value="script" data-i18n="types.script">Script</option><option value="preset" data-i18n="types.preset">Preset</option><option value="pack" data-i18n="types.pack">Pack</option><option value="installer" data-i18n="types.installer">Installer</option></select><select id="sort-filter" aria-label="Sort resources"><option value="updated" data-i18n="dashboard.sortUpdated">Recently updated</option><option value="created" data-i18n="dashboard.sortCreated">Recently created</option><option value="name" data-i18n="dashboard.sortName">Name</option><option value="size" data-i18n="dashboard.sortSize">Archive size</option></select><button class="icon-button" id="refresh-button" type="button" aria-label="Refresh catalog">↻</button></div></div><div class="dashboard-alert" id="dashboard-alert" role="status" aria-live="polite" hidden></div><div class="catalog-loading" id="catalog-loading" hidden><span class="loading-spinner"></span><span data-i18n="dashboard.loading">Loading catalog…</span></div><div class="empty-state" id="empty-state" hidden><div class="empty-icon">✦</div><h3 data-i18n="dashboard.emptyTitle">Your catalog is empty</h3><p data-i18n="dashboard.emptyDescription">Add a resource to create a catalog entry and publish its first release.</p><button class="button button-primary button-small" id="empty-add-button" type="button" data-i18n="dashboard.addFirst">Add your first resource</button></div><div class="plugin-grid" id="catalog-grid"></div></section>
+        <aside class="upload-manager" id="upload-manager" hidden aria-live="polite"><div class="upload-manager-header"><div><p class="panel-kicker" data-i18n="upload.kicker">UPLOAD MANAGER</p><h2 id="upload-title" data-i18n="upload.ready">Ready</h2></div><button class="icon-button" id="upload-collapse" type="button" aria-expanded="true" aria-controls="upload-details">−</button></div><div id="upload-details"><div class="upload-meta"><span id="upload-resource">—</span><span id="upload-source">—</span></div><div class="upload-phase" id="upload-phase">—</div><div class="progress-track"><span id="upload-progress-bar"></span></div><div class="upload-numbers"><span id="upload-progress-label">—</span><span id="upload-speed">—</span></div><div class="upload-status-grid"><span data-i18n="upload.github">GitHub synchronization</span><b id="upload-github-status">—</b><span data-i18n="upload.huggingFace">Hugging Face upload</span><b id="upload-hf-status">—</b></div><button class="button button-quiet button-small" id="retry-catalog-sync" type="button" hidden data-i18n="upload.retry">Retry catalog sync</button></div></aside>
       </main>
 
-      <dialog class="plugin-dialog" id="plugin-dialog" aria-labelledby="plugin-dialog-title">
-        <form id="plugin-form" novalidate>
-          <header class="dialog-header">
-            <div><p class="panel-kicker" data-i18n="form.kicker">CATALOG ENTRY</p><h2 id="plugin-dialog-title" data-i18n="form.addTitle">Add plugin</h2></div>
-            <button class="dialog-close" type="button" data-close-dialog data-i18n-aria-label="form.close" aria-label="Close">×</button>
-          </header>
-          <div class="dialog-body">
-            <div class="form-progress" aria-hidden="true"><span class="is-active">01</span><i></i><span>02</span><i></i><span>03</span></div>
-            <section class="form-section" aria-labelledby="information-heading">
-              <div class="form-section-heading"><span>01</span><div><h3 id="information-heading" data-i18n="form.information">Information</h3><p data-i18n="form.informationHint">How this resource appears in the public catalog.</p></div></div>
-              <div class="form-grid">
-                <label class="form-field span-2"><span data-i18n="form.name">Plugin name</span><input id="plugin-name" name="name" required autocomplete="off" data-i18n-placeholder="form.namePlaceholder" placeholder="e.g. Motion Tools"><small data-i18n="form.required">Required</small></label>
-                <label class="form-field"><span data-i18n="form.id">Plugin ID</span><input id="plugin-id" name="id" required pattern="[a-z0-9]+(?:-[a-z0-9]+)*" autocomplete="off" placeholder="motion-tools"><small id="plugin-id-help" data-i18n="form.idHelp">Lowercase URL-safe identifier. It must be unique.</small></label>
-                <label class="form-field"><span data-i18n="form.type">Type</span><select id="plugin-type" name="type" required><option value="plugin" data-i18n="types.plugin">Plugin</option><option value="script" data-i18n="types.script">Script</option><option value="preset" data-i18n="types.preset">Preset</option><option value="cep-extension" data-i18n="types.cep-extension">CEP Extension</option><option value="installer" data-i18n="types.installer">Installer</option></select></label>
-                <label class="form-field span-2"><span data-i18n="form.description">Description</span><textarea id="plugin-description" name="description" required rows="3" data-i18n-placeholder="form.descriptionPlaceholder" placeholder="Describe what this resource does"></textarea><small data-i18n="form.descriptionHelp">Stored in the catalog and the release manifest.</small></label>
-                <label class="form-field"><span data-i18n="form.imageUrl">Image URL <em data-i18n="form.optional">Optional</em></span><input id="plugin-image-url" name="imageUrl" type="url" autocomplete="off" placeholder="https://"><small data-i18n="form.imageHelp">HTTPS direct image URL, shown as a square thumbnail.</small></label>
-                <div class="image-preview-wrap" id="image-preview-wrap"><div class="image-preview-fallback" id="image-preview-fallback" aria-hidden="true">✦</div><img id="image-preview" alt="" hidden></div>
-                <label class="form-field span-2"><span data-i18n="form.tags">Tags <em data-i18n="form.optional">Optional</em></span><input id="plugin-tags" name="tags" autocomplete="off" data-i18n-placeholder="form.tagsPlaceholder" placeholder="animation, workflow"><small data-i18n="form.tagsHelp">Separate tags with commas.</small></label>
-              </div>
-            </section>
+      <dialog class="builder-dialog" id="builder-dialog" aria-labelledby="builder-title"><form id="resource-form" novalidate><header class="dialog-header"><div><p class="panel-kicker" data-i18n="builder.kicker">RESOURCE BUILDER</p><h2 id="builder-title" data-i18n="builder.addTitle">Add resource</h2><p class="dialog-subtitle" data-i18n="builder.subtitle">Start with a name and your files. The builder creates the manifest for you.</p></div><button class="dialog-close" type="button" data-close-builder aria-label="Close">×</button></header><div class="dialog-body">
+          <section class="builder-section"><div class="section-heading"><span>01</span><div><h3 data-i18n="builder.information">Resource information</h3><p data-i18n="builder.informationHint">Only the details shown in the public catalog.</p></div></div><div class="form-grid"><label class="form-field"><span data-i18n="form.name">Name</span><input id="resource-name" required autocomplete="off" placeholder="e.g. Flow"><small data-i18n="form.nameHelp">The resource ID is generated automatically.</small></label><label class="form-field"><span data-i18n="form.type">Type</span><select id="resource-type" required><option value="plugin" data-i18n="types.plugin">Plugin</option><option value="script" data-i18n="types.script">Script</option><option value="preset" data-i18n="types.preset">Preset</option><option value="pack" data-i18n="types.pack">Pack</option><option value="installer" data-i18n="types.installer">Installer</option></select></label><label class="form-field span-2"><span data-i18n="form.description">Description <em data-i18n="form.optional">Optional</em></span><textarea id="resource-description" rows="3" placeholder="What does this resource do?"></textarea></label><label class="form-field"><span data-i18n="form.imageUrl">Image URL <em data-i18n="form.optional">Optional</em></span><input id="resource-image-url" type="url" placeholder="https://"><small data-i18n="form.imageHelp">HTTPS direct image URL.</small></label><div class="image-preview-wrap" id="image-preview-wrap"><span id="image-preview-fallback">✦</span><img id="image-preview" alt="" hidden></div></div></section>
+          <section class="builder-section"><div class="section-heading"><span>02</span><div><h3 data-i18n="builder.source">Add files</h3><p data-i18n="builder.sourceHint">ZIP archives, folders, and multiple files are all supported. Relative paths are preserved.</p></div></div><div class="source-tabs" role="group"><button type="button" class="source-tab is-active" data-source-mode="zip" data-i18n="builder.zip">ZIP archive</button><button type="button" class="source-tab" data-source-mode="folder" data-i18n="builder.folder">Complete folder</button><button type="button" class="source-tab" data-source-mode="files" data-i18n="builder.files">Multiple files</button></div><div class="source-input"><label id="zip-source-wrap"><span data-i18n="builder.chooseZip">Choose a ZIP archive</span><input id="source-zip" type="file" accept=".zip,application/zip"></label><label id="folder-source-wrap" hidden><span data-i18n="builder.chooseFolder">Choose a folder</span><input id="source-folder" type="file" webkitdirectory directory multiple></label><label id="files-source-wrap" hidden><span data-i18n="builder.chooseFiles">Choose one or more files</span><input id="source-files" type="file" multiple></label></div><p class="source-limit" data-i18n="builder.browserLimit">Processing happens in this browser. ZIP processing is limited to 512 MB and 10,000 entries. Directory selection depends on browser support.</p><div class="source-summary" id="source-summary" hidden><span id="source-name">—</span><span id="source-size">—</span><span id="source-entry-count">—</span></div></section>
+         <section class="builder-section package-section" id="package-section" hidden><div class="section-heading"><span>03</span><div><h3 data-i18n="builder.packageRoot">Package root</h3><p id="package-root-hint"></p></div></div><div class="root-bar" id="root-bar"></div><div class="manifest-notice" id="manifest-notice" hidden><strong data-i18n="builder.existingManifest">Existing manifest detected</strong><span id="manifest-notice-text"></span></div></section>
+          <section class="builder-section explorer-section" id="explorer-section" hidden><div class="explorer-heading"><div class="section-heading"><span>04</span><div><h3 data-i18n="builder.explorer">Package Explorer</h3><p data-i18n="builder.explorerHint">Right-click an item, or focus it and press Enter, to choose an action.</p></div></div><label class="tree-search"><span aria-hidden="true">⌕</span><input id="tree-search" type="search" data-i18n-placeholder="builder.searchFiles" placeholder="Search files"></label></div><div class="state-legend"><span class="state-dot state-install"></span><span data-i18n="builder.stateInstall">Install</span><span class="state-dot state-archive"></span><span data-i18n="builder.stateArchive">Keep in archive</span><span class="state-dot state-exclude"></span><span data-i18n="builder.stateExclude">Exclude</span></div><div class="package-explorer" id="package-explorer" role="tree" aria-label="Package Explorer"></div><div class="explorer-empty" id="explorer-empty" hidden data-i18n="builder.noFiles">No files match this search.</div></section>
+          <section class="builder-section steps-section" id="steps-section" hidden><div class="section-heading"><span>05</span><div><h3 data-i18n="builder.steps">Installation steps</h3><p data-i18n="builder.stepsHint">Steps run in exactly the order shown. Installers and registry actions always wait for confirmation.</p></div></div><ol class="steps-list" id="steps-list"></ol><p class="steps-empty" id="steps-empty" data-i18n="builder.noSteps">No installation steps yet. Files remain in the archive by default.</p></section>
+          <details class="technical-preview"><summary data-i18n="builder.technicalPreview">Technical preview</summary><p data-i18n="builder.technicalPreviewHint">For troubleshooting only. Normal publishing never requires editing JSON.</p><pre id="manifest-preview">{}</pre></details><div class="form-error" id="form-error" role="alert" hidden></div>
+        </div><footer class="dialog-footer"><button class="button button-quiet" type="button" data-close-builder data-i18n="form.cancel">Cancel</button><button class="button button-primary" id="publish-button" type="submit"><span id="publish-button-label" data-i18n="builder.publish">Publish resource</span><span aria-hidden="true">→</span></button></footer></form></dialog>
 
-            <section class="form-section release-form-section" id="release-form-section" aria-labelledby="release-heading">
-              <div class="form-section-heading"><span>02</span><div><h3 id="release-heading" data-i18n="form.release">Release</h3><p data-i18n="form.releaseHint">The archive and the compatibility you have actually tested.</p></div></div>
-              <div class="existing-releases" id="existing-releases" hidden><div class="subsection-heading"><div><strong data-i18n="form.existingReleases">Existing releases</strong><small data-i18n="form.existingReleasesHelp">Historical archives are kept until you explicitly manage them.</small></div></div><div id="release-records"></div></div>
-              <div class="form-grid">
-                <label class="form-field"><span data-i18n="form.version">Version</span><input id="release-version" name="version" autocomplete="off" placeholder="1.0.0"><small data-i18n="form.versionHelp">Use semantic versioning where possible.</small></label>
-                <label class="form-field"><span data-i18n="form.archive">ZIP archive</span><input id="release-zip" name="zip" type="file" accept=".zip,application/zip"><small id="archive-file-help" data-i18n="form.archiveHelp">Select a non-empty ZIP archive.</small></label>
-                <div class="form-field span-2"><span data-i18n="form.aeVersions">Verified After Effects versions</span><div class="tag-editor"><div class="tag-list" id="ae-version-tags"></div><input id="ae-version-input" autocomplete="off" data-i18n-placeholder="form.aePlaceholder" placeholder="e.g. 2025"><button type="button" class="text-button" id="add-ae-version" data-i18n="form.add">Add</button></div><small data-i18n="form.aeHelp">Only add versions that were manually tested. An empty list means unverified.</small></div>
-                <label class="form-field span-2"><span data-i18n="form.releaseNotes">Release notes <em data-i18n="form.optional">Optional</em></span><textarea id="release-notes" rows="3" data-i18n-placeholder="form.releaseNotesPlaceholder" placeholder="What changed in this release?"></textarea></label>
-                <fieldset class="timestamp-fieldset span-2"><legend data-i18n="form.timestamps">Timestamps</legend><div class="timestamp-options"><label><input type="radio" name="timestamp-mode" value="automatic" checked><span data-i18n="form.automatic">Automatic</span></label><label><input type="radio" name="timestamp-mode" value="manual"><span data-i18n="form.manual">Manual</span></label></div><div class="manual-timestamps" id="manual-timestamps" hidden><label class="form-field"><span data-i18n="form.createdAt">Created</span><input id="created-at" type="datetime-local"></label><label class="form-field"><span data-i18n="form.updatedAt">Updated</span><input id="updated-at" type="datetime-local"></label></div></fieldset>
-              </div>
-              <fieldset class="timestamp-fieldset edit-timestamps" id="edit-timestamps" hidden><legend data-i18n="form.timestamps">Timestamps</legend><div class="timestamp-options"><label><input type="radio" name="edit-timestamp-mode" value="automatic" checked><span data-i18n="form.automatic">Automatic</span></label><label><input type="radio" name="edit-timestamp-mode" value="manual"><span data-i18n="form.manual">Manual</span></label></div><div class="manual-timestamps" id="edit-manual-timestamps" hidden><label class="form-field"><span data-i18n="form.createdAt">Created</span><input id="edit-created-at" type="datetime-local"></label><label class="form-field"><span data-i18n="form.updatedAt">Updated</span><input id="edit-updated-at" type="datetime-local"></label></div></fieldset>
-              <div class="archive-inspector" id="archive-inspector" hidden>
-                <div class="inspector-header"><div><strong data-i18n="form.inspector">ZIP archive inspector</strong><span id="archive-status" role="status"></span></div><span id="archive-size"></span></div>
-                <div class="manifest-warning" id="manifest-warning" hidden><span>!</span><p data-i18n="form.manifestExists">This archive already contains a root manifest.json. Choose whether to replace it before publishing.</p><label><input type="checkbox" id="replace-manifest"><span data-i18n="form.replaceManifest">Replace existing manifest.json</span></label></div>
-                <div class="archive-tree-wrap"><p data-i18n="form.archiveContents">Archive contents</p><ul id="archive-tree"></ul></div>
-              </div>
-            </section>
+      <dialog class="operation-dialog" id="operation-dialog" aria-labelledby="operation-title"><form id="operation-form"><header class="dialog-header"><div><p class="panel-kicker" data-i18n="operation.kicker">PACKAGE ACTION</p><h2 id="operation-title" data-i18n="operation.installTo">Install to…</h2><p class="dialog-subtitle" id="operation-source">—</p></div><button class="dialog-close" type="button" data-close-operation aria-label="Close">×</button></header><div class="dialog-body"><div class="operation-fields" id="copy-operation-fields"><label class="form-field"><span data-i18n="operation.destination">Destination</span><select id="operation-destination"></select><small id="operation-destination-help"></small></label><label class="form-field"><span data-i18n="operation.copyMode">Copy mode</span><select id="operation-mode"><option value="file" data-i18n="operation.file">File</option><option value="folder" data-i18n="operation.folder">Copy entire folder</option><option value="contents" data-i18n="operation.contents">Copy folder contents</option></select></label><label class="form-field"><span data-i18n="operation.targetSubPath">Destination subfolder <em data-i18n="form.optional">Optional</em></span><input id="operation-subpath" placeholder="e.g. MyResource"><small data-i18n="operation.targetSubPathHelp">Use a relative subfolder only.</small></label><div class="destination-preview"><span data-i18n="operation.preview">Destination preview</span><strong id="operation-preview">—</strong></div></div><div id="installer-operation-fields" hidden><label class="form-field"><span data-i18n="operation.instructions">Instructions <em data-i18n="form.optional">Optional</em></span><textarea id="operation-instructions" rows="5" placeholder="Close After Effects…"></textarea><small data-i18n="operation.instructionsHelp">The Windows utility will show this text before launching the installer.</small></label></div></div><footer class="dialog-footer"><button class="button button-quiet" type="button" data-close-operation data-i18n="form.cancel">Cancel</button><button class="button button-primary" type="submit" data-i18n="operation.apply">Apply action</button></footer></form></dialog>
 
-            <section class="form-section installation-form-section" id="installation-form-section" aria-labelledby="installation-heading">
-              <div class="form-section-heading"><span>03</span><div><h3 id="installation-heading" data-i18n="form.installation">Installation</h3><p data-i18n="form.installationHint">Map archive contents for the future Windows utility.</p></div></div>
-              <div class="installation-subsection"><div class="subsection-heading"><div><strong data-i18n="form.fileMappings">File mappings</strong><small data-i18n="form.fileMappingsHelp">Every source must exist in the selected ZIP.</small></div><button type="button" class="text-button" id="add-mapping" data-i18n="form.addMapping">+ Add mapping</button></div><div id="mappings-list"></div></div>
-              <div class="installation-subsection"><div class="subsection-heading"><div><strong data-i18n="form.installers">Installers</strong><small data-i18n="form.installersHelp">All installer operations require confirmation in the utility.</small></div><button type="button" class="text-button" id="add-installer" data-i18n="form.addInstaller">+ Add installer</button></div><div id="installers-list"></div></div>
-              <div class="manifest-preview"><div class="subsection-heading"><div><strong data-i18n="form.manifestPreview">Manifest preview</strong><small data-i18n="form.manifestPreviewHelp">This snapshot is written to the root of the final ZIP.</small></div></div><pre id="manifest-preview">{ }</pre></div>
-            </section>
-            <div class="form-error" id="form-error" role="alert" hidden></div>
-          </div>
-          <footer class="dialog-footer"><button class="button button-quiet" type="button" data-close-dialog data-i18n="form.cancel">Cancel</button><button class="button button-primary" id="save-plugin-button" type="submit"><span data-i18n="form.publish">Publish plugin</span><span aria-hidden="true">→</span></button></footer>
-        </form>
-      </dialog>
-
-      <dialog class="confirm-dialog" id="confirm-dialog" aria-labelledby="confirm-title">
-        <div class="confirm-body"><div class="confirm-icon" aria-hidden="true">!</div><h2 id="confirm-title">Confirm action</h2><p id="confirm-message"></p><div class="confirm-actions"><button class="button button-quiet" id="confirm-cancel" type="button" data-i18n="form.cancel">Cancel</button><button class="button button-danger" id="confirm-accept" type="button" data-i18n="form.confirm">Confirm</button></div></div>
-      </dialog>
-
-      <footer class="admin-footer container">
-        <span data-i18n="admin.footer">AE Manager administration · Plugin dashboard</span>
-        <span class="footer-secure"><span class="status-dot" aria-hidden="true"></span><span data-i18n="admin.memoryOnly">Tokens stay in browser memory</span></span>
-      </footer>
+      <div class="context-menu" id="context-menu" role="menu" popover="manual" hidden></div>
+      <dialog class="confirm-dialog" id="confirm-dialog" aria-labelledby="confirm-title"><div class="confirm-body"><div class="confirm-icon">!</div><h2 id="confirm-title">Confirm action</h2><p id="confirm-message"></p><div class="confirm-actions"><button class="button button-quiet" id="confirm-cancel" type="button" data-i18n="form.cancel">Cancel</button><button class="button button-danger" id="confirm-accept" type="button" data-i18n="form.confirm">Confirm</button></div></div></dialog>
+      <dialog class="migration-dialog" id="migration-dialog" aria-labelledby="migration-title"><div class="confirm-body"><p class="panel-kicker" data-i18n="migration.kicker">CATALOG MIGRATION</p><h2 id="migration-title" data-i18n="migration.title">Schema V1 catalog found</h2><p data-i18n="migration.description">The existing catalog will be converted to Manifest V2 before the first V2 write. Existing IDs, archive paths, sizes, URLs, and dates will be preserved.</p><div class="migration-preview" id="migration-preview"></div><p class="migration-warning" data-i18n="migration.warning">No archive will be changed by this migration. V1 ZIP manifests remain untouched until you explicitly republish them.</p><div class="confirm-actions"><button class="button button-quiet" id="migration-cancel" type="button" data-i18n="migration.later">Review later</button><button class="button button-primary" id="migration-confirm" type="button" data-i18n="migration.confirm">Write catalog V2</button></div></div></dialog>
+      <footer class="admin-footer container"><span data-i18n="admin.footer">AE Manager administration · Resource publishing</span><span class="footer-secure"><span class="status-dot"></span><span data-i18n="admin.memoryOnly">Tokens stay in browser memory</span></span></footer>
     </div>
   </body>
 </html>
