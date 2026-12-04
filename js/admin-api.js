@@ -93,13 +93,13 @@ function nextReleaseId(releases) {
 function migrateRelease(release, releases) {
   const candidate = String(release?.releaseId || "");
   const releaseId = /^r\d{4,}$/i.test(candidate) && !releases.some((item) => item.releaseId === candidate) ? candidate : nextReleaseId(releases);
-  const createdAt = isIsoDate(release?.createdAt) ? release.createdAt : new Date().toISOString();
+  const createdAt = isIsoDate(release?.createdAt) ? release.createdAt : isIsoDate(release?.publishedAt) ? release.publishedAt : new Date().toISOString();
   const updatedAt = isIsoDate(release?.updatedAt) ? release.updatedAt : createdAt;
   return {
     releaseId,
-    sizeBytes: Number.isFinite(Number(release?.sizeBytes)) ? Math.max(0, Number(release.sizeBytes)) : 0,
-    archivePath: release?.archivePath,
-    downloadUrl: typeof release?.downloadUrl === "string" ? release.downloadUrl : null,
+    sizeBytes: Number.isFinite(Number(release?.sizeBytes ?? release?.size)) ? Math.max(0, Number(release.sizeBytes ?? release.size)) : 0,
+    archivePath: release?.archivePath || release?.path || release?.archive,
+    downloadUrl: typeof (release?.downloadUrl || release?.url) === "string" ? (release.downloadUrl || release.url) : null,
     manifestFile: typeof release?.manifestFile === "string" ? release.manifestFile : "manifest.json",
     createdAt,
     updatedAt
@@ -139,7 +139,7 @@ export function migrateCatalogV1ToV2(source) {
 }
 
 function normalizeCatalogV2(catalog) {
-  if (!catalog || typeof catalog !== "object" || catalog.schemaVersion !== 2 || !Array.isArray(catalog.plugins)) throw new ApiError("plugins.json must contain schemaVersion 2 and a plugins array.", 422, "INVALID_CATALOG");
+  if (!catalog || typeof catalog !== "object" || Number(catalog.schemaVersion) !== 2 || !Array.isArray(catalog.plugins)) throw new ApiError("plugins.json must contain schemaVersion 2 and a plugins array.", 422, "INVALID_CATALOG");
   const ids = new Set();
   const now = new Date().toISOString();
   const plugins = catalog.plugins.map((resource) => {
@@ -149,9 +149,14 @@ function normalizeCatalogV2(catalog) {
     if (!Array.isArray(resource.releases)) throw new ApiError("plugins.json contains an invalid releases array.", 422, "INVALID_CATALOG");
     const releaseIds = new Set();
     const releases = resource.releases.map((release) => {
-      if (!release || !/^r\d{4,}$/.test(String(release.releaseId || "")) || releaseIds.has(release.releaseId) || !Number.isFinite(Number(release.sizeBytes)) || Number(release.sizeBytes) < 0 || !isSafeCatalogPath(release.archivePath) || !isIsoDate(release.createdAt) || !isIsoDate(release.updatedAt)) throw new ApiError("plugins.json contains an invalid release entry.", 422, "INVALID_CATALOG");
-      releaseIds.add(release.releaseId);
-      return { ...release, manifestFile: typeof release.manifestFile === "string" ? release.manifestFile : "manifest.json", downloadUrl: typeof release.downloadUrl === "string" ? release.downloadUrl : null };
+      const releaseId = String(release?.releaseId || "");
+      const createdAt = isIsoDate(release?.createdAt) ? release.createdAt : isIsoDate(release?.publishedAt) ? release.publishedAt : now;
+      const updatedAt = isIsoDate(release?.updatedAt) ? release.updatedAt : createdAt;
+      const archivePath = release?.archivePath || release?.path || release?.archive;
+      const sizeBytes = Number(release?.sizeBytes ?? release?.size);
+      if (!release || !/^r\d{4,}$/.test(releaseId) || releaseIds.has(releaseId) || !Number.isFinite(sizeBytes) || sizeBytes < 0 || !isSafeCatalogPath(archivePath)) throw new ApiError("plugins.json contains an invalid release entry. Each release needs releaseId, archivePath, sizeBytes, createdAt, and updatedAt.", 422, "INVALID_CATALOG");
+      releaseIds.add(releaseId);
+      return { ...release, releaseId, sizeBytes, archivePath, createdAt, updatedAt, manifestFile: typeof release.manifestFile === "string" ? release.manifestFile : "manifest.json", downloadUrl: typeof (release.downloadUrl || release.url) === "string" ? (release.downloadUrl || release.url) : null };
     });
     ids.add(resource.id);
     return {
@@ -211,7 +216,9 @@ export async function loadCatalog(token) {
     const response = await githubRequest(`/repos/${GITHUB_REPO.owner}/${GITHUB_REPO.repo}/contents/plugins.json?ref=${encodeURIComponent(GITHUB_REPO.branch)}`, token);
     const payload = await response.json();
     const raw = JSON.parse(decodeBase64Utf8(payload.content || ""));
-    if (raw?.schemaVersion === 1) {
+    const schemaVersion = Number(raw?.schemaVersion);
+    const hasLegacyReleaseShape = Array.isArray(raw?.plugins) && raw.plugins.some((resource) => (resource?.type === "cep-extension") || (resource?.releases || []).some((release) => !release?.releaseId || release?.version));
+    if (schemaVersion === 1 || hasLegacyReleaseShape) {
       const migrated = migrateCatalogV1ToV2(raw);
       return { catalog: migrated, sha: payload.sha || null, exists: true, needsMigration: true, legacyCatalog: raw, migrationPreview: { resourceCount: migrated.plugins.length, releaseCount: migrated.plugins.reduce((sum, resource) => sum + resource.releases.length, 0) } };
     }

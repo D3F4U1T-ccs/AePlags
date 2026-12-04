@@ -409,6 +409,12 @@ import { createManifest, DESTINATIONS, DESTINATION_IDS, destinationName, install
     if (menu.parentElement !== dialog) dialog.append(menu);
     return menu;
   }
+  function openInstallAction(path, directory) {
+    if (directory) return openOperation(path, "folder");
+    if (/\.reg$/i.test(path)) return openOperation(path, "registry");
+    if (/\.(exe|msi)$/i.test(path)) return openOperation(path, "installer");
+    return openOperation(path, "copy");
+  }
   function openContextMenu(path, directory, x, y) {
     const menu = mountContextMenu(); if (!menu) return;
     menu.replaceChildren();
@@ -421,7 +427,7 @@ import { createManifest, DESTINATIONS, DESTINATION_IDS, destinationName, install
     };
 
     if (directory) add(lt("setRoot"), () => setPackageRoot(path), path === state.packageRoot);
-    add(t("context.install"), () => openOperation(path, directory ? "folder" : "copy"), !inside);
+    add(t("context.install"), () => openInstallAction(path, directory), !inside);
     if (directory) {
       add(t("context.copyFolder"), () => openOperation(path, "folder"), !inside);
       add(t("context.copyContents"), () => openOperation(path, "contents"), !inside);
@@ -434,15 +440,15 @@ import { createManifest, DESTINATIONS, DESTINATION_IDS, destinationName, install
     if (state.assignments.has(path)) add(t("context.restore"), () => restoreState(path));
 
     menu.hidden = false;
-    Object.assign(menu.style, { position: "fixed", inset: "auto", margin: "0", zIndex: "1000", left: "0px", top: "0px" });
+    // The menu lives inside the modal so it stays above the dialog backdrop. Its coordinates
+    // therefore need to be relative to the dialog, not the browser viewport.
+    const dialog = $("#builder-dialog");
+    const dialogRect = dialog.getBoundingClientRect();
+    Object.assign(menu.style, { position: "absolute", inset: "auto", margin: "0", zIndex: "1000", left: "0px", top: "0px" });
     const size = menu.getBoundingClientRect();
-    const left = Math.max(8, Math.min(x, window.innerWidth - size.width - 8));
-    const top = Math.max(8, Math.min(y, window.innerHeight - size.height - 8));
+    const left = Math.max(8, Math.min(x - dialogRect.left, dialogRect.width - size.width - 8));
+    const top = Math.max(8, Math.min(y - dialogRect.top, dialogRect.height - size.height - 8));
     menu.style.left = `${left}px`; menu.style.top = `${top}px`;
-    // Если у диалога есть transform, fixed считается от него — поправляем смещение
-    const placed = menu.getBoundingClientRect();
-    if (Math.abs(placed.left - left) > 1) menu.style.left = `${left - (placed.left - left)}px`;
-    if (Math.abs(placed.top - top) > 1) menu.style.top = `${top - (placed.top - top)}px`;
 
     contextMenuOpen = true;
     menu.querySelector("button:not(:disabled)")?.focus();
@@ -668,6 +674,9 @@ import { createManifest, DESTINATIONS, DESTINATION_IDS, destinationName, install
         if (remotePaths.includes(archivePath) && !(await confirmAction(replaceTokens(t("form.archiveExists"), { path: archivePath })))) { state.upload = null; renderUploadManager(); return; }
       }
       state.upload.phase = "huggingFace"; state.upload.hfStatus = "Uploading"; state.upload.progress = undefined; renderUploadManager();
+      // The upload manager is intentionally independent from the builder. Close the editor
+      // before the network upload so the dashboard remains usable while Hugging Face works.
+      closeBuilder();
       await uploadArchive(state.hfToken, archivePath, finalZip, `${state.mode === "edit" ? "Replace" : "Publish"} ${info.name} ${releaseId}`, (event) => updateUploadProgress(event, "hf"));
       state.upload.hfStatus = "Complete";
       const release = buildRelease(info, releaseId, finalZip, state.mode === "edit" ? state.currentRelease.createdAt : now, now, archivePath);
@@ -679,11 +688,11 @@ import { createManifest, DESTINATIONS, DESTINATION_IDS, destinationName, install
         closeBuilder(); notifyComplete(t("dashboard.pluginPublished"));
       } catch (catalogError) {
         state.pendingCatalogSync = { catalog: next, info, release, mode: state.mode, resource: state.currentResource };
-        state.upload.phase = "complete"; state.upload.githubStatus = "Failed"; renderUploadManager(); closeBuilder();
+        state.upload.phase = "complete"; state.upload.githubStatus = "Failed"; renderUploadManager();
         showAlert(t("dashboard.archiveUploadedCatalogFailed"), "error", { label: t("dashboard.retryCatalog"), handler: retryCatalogSync });
       }
     } catch (publishError) {
-      state.upload.phase = "failed"; state.upload.error = humanError(publishError); renderUploadManager(); showBuilderError(humanError(publishError));
+      state.upload.phase = "failed"; state.upload.error = humanError(publishError); renderUploadManager(); showAlert(humanError(publishError), "error");
     } finally { state.busy = false; setBusy($("#publish-button"), false); }
   }
   async function retryCatalogSync() {

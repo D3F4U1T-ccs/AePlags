@@ -127,6 +127,8 @@ Folder assignments inherit recursively. An explicit child assignment overrides i
 
 The final ZIP contains exactly one authoritative `manifest.json` at its archive root. If a source archive has a manifest at the selected package root, its configuration is loaded into the visual editor and the source copy is removed before the new root manifest is written. Unrelated files remain in place.
 
+The Explorer's **Install** context-menu action chooses the safe V2 step automatically: folders become `copy` steps, ordinary files become `copy`/`file` steps, `.exe` and `.msi` files become interactive `installer` steps, and `.reg` files become confirmed `registry` steps. It does not introduce an undocumented execution type.
+
 ## Safety rules
 
 Source paths are normalized with forward slashes and rejected if absolute, drive-qualified, empty-segment, or traversal paths. The catalog stores only relative archive paths. Tokens remain in browser memory and are not included in catalog data, manifests, archives, logs, localStorage, or sessionStorage.
