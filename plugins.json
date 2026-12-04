@@ -1,5 +1,27 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-04T13:42:50.364Z",
-  "plugins": []
+  "updatedAt": "2026-12-04T13:44:08.148Z",
+  "plugins": [
+    {
+      "id": "flow",
+      "name": "Flow",
+      "type": "plugin",
+      "description": "Тест",
+      "imageUrl": "https://flashbackj.com/wp-content/uploads/2019/01/10173320/flow-banner.jpg",
+      "createdAt": "2026-12-04T13:43:51.614Z",
+      "updatedAt": "2026-12-04T13:43:51.614Z",
+      "latestReleaseId": "r0001",
+      "releases": [
+        {
+          "releaseId": "r0001",
+          "sizeBytes": 4565113,
+          "archivePath": "plugins/flow/r0001.zip",
+          "downloadUrl": "https://huggingface.co/datasets/Crynixx/AePlags/resolve/main/plugins/flow/r0001.zip",
+          "manifestFile": "manifest.json",
+          "createdAt": "2026-12-04T13:43:51.614Z",
+          "updatedAt": "2026-12-04T13:43:51.614Z"
+        }
+      ]
+    }
+  ]
 }
