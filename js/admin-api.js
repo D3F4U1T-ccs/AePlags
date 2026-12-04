@@ -6,6 +6,9 @@ const HF_REPO = { type: "dataset", name: "Crynixx/AePlags" };
 const HF_REPO_NAME = "Crynixx/AePlags";
 let catalogWriteQueue = Promise.resolve();
 
+const debugLog = (message, details) => window.AEManagerDebug?.log(message, details);
+const debugError = (message, details) => window.AEManagerDebug?.error(message, details);
+
 export const API_CONFIG = { GITHUB_REPO, HF_REPO, HF_REPO_NAME };
 
 export class ApiError extends Error {
@@ -29,16 +32,29 @@ async function readErrorMessage(response) {
 }
 
 async function githubRequest(path, token, options = {}) {
-  const response = await fetch(`${GITHUB_API}${path}`, {
-    ...options,
-    headers: {
-      Accept: "application/vnd.github+json",
-      Authorization: `Bearer ${token}`,
-      "X-GitHub-Api-Version": "2022-11-28",
-      ...(options.headers || {})
-    }
-  });
-  if (!response.ok) throw new ApiError(await readErrorMessage(response), response.status, response.status === 404 ? "NOT_FOUND" : undefined);
+  const startedAt = performance.now();
+  debugLog("GitHub request started", { method: options.method || "GET", path });
+  let response;
+  try {
+    response = await fetch(`${GITHUB_API}${path}`, {
+      ...options,
+      headers: {
+        Accept: "application/vnd.github+json",
+        Authorization: `Bearer ${token}`,
+        "X-GitHub-Api-Version": "2022-11-28",
+        ...(options.headers || {})
+      }
+    });
+  } catch (error) {
+    debugError("GitHub network request failed", { method: options.method || "GET", path, message: error?.message });
+    throw error;
+  }
+  debugLog("GitHub response received", { method: options.method || "GET", path, status: response.status, ok: response.ok, elapsedMs: Math.round(performance.now() - startedAt) });
+  if (!response.ok) {
+    const message = await readErrorMessage(response);
+    debugError("GitHub request failed", { method: options.method || "GET", path, status: response.status, message });
+    throw new ApiError(message, response.status, response.status === 404 ? "NOT_FOUND" : undefined);
+  }
   return response;
 }
 
@@ -93,15 +109,19 @@ function normalizeCatalog(catalog) {
 }
 
 export async function verifyConnections(githubToken, hfToken) {
+  debugLog("Connection verification started", { githubRepo: `${GITHUB_REPO.owner}/${GITHUB_REPO.repo}`, hfRepo: HF_REPO_NAME });
   let githubUser;
   let repository;
   try {
     const githubUserResponse = await githubRequest("/user", githubToken);
     githubUser = await githubUserResponse.json();
+    debugLog("GitHub identity verified", { received: Boolean(githubUser) });
     const repositoryResponse = await githubRequest(`/repos/${GITHUB_REPO.owner}/${GITHUB_REPO.repo}`, githubToken);
     repository = await repositoryResponse.json();
+    debugLog("GitHub repository access verified", { repository: `${GITHUB_REPO.owner}/${GITHUB_REPO.repo}`, canWrite: Boolean(repository.permissions?.push || repository.permissions?.admin) });
   } catch (error) {
     error.service = "GitHub";
+    debugError("GitHub verification failed", { status: error?.status, message: error?.message });
     throw error;
   }
   let hfUser;
@@ -109,17 +129,22 @@ export async function verifyConnections(githubToken, hfToken) {
   let hfFileCount = 0;
   try {
     hfUser = await hub.whoAmI({ accessToken: hfToken });
+    debugLog("Hugging Face identity verified", { received: Boolean(hfUser) });
     hfAccess = await hub.checkRepoAccess({ repo: HF_REPO, accessToken: hfToken });
+    debugLog("Hugging Face repository access verified", { repository: HF_REPO_NAME });
     const files = await hub.listFiles({ repo: HF_REPO, accessToken: hfToken, recursive: false });
     for await (const file of files) {
       hfFileCount += 1;
       if (hfFileCount >= 1) break;
     }
+    debugLog("Hugging Face repository listing completed", { atLeastOneFile: hfFileCount > 0 });
   } catch (error) {
     const wrapped = new ApiError(error?.message || "Hugging Face request failed.", error?.statusCode || error?.status, "HF_ERROR");
     wrapped.service = "Hugging Face";
+    debugError("Hugging Face verification failed", { status: wrapped.status, message: wrapped.message });
     throw wrapped;
   }
+  debugLog("Connection verification succeeded");
   return {
     githubUser,
     githubRepository: repository,
@@ -131,21 +156,26 @@ export async function verifyConnections(githubToken, hfToken) {
 }
 
 export async function loadCatalog(token) {
+  debugLog("Catalog load started", { repository: `${GITHUB_REPO.owner}/${GITHUB_REPO.repo}`, file: "plugins.json" });
   try {
     const response = await githubRequest(`/repos/${GITHUB_REPO.owner}/${GITHUB_REPO.repo}/contents/plugins.json?ref=${encodeURIComponent(GITHUB_REPO.branch)}`, token);
     const payload = await response.json();
     const catalog = normalizeCatalog(JSON.parse(decodeBase64Utf8(payload.content || "")));
+    debugLog("Catalog loaded and validated", { resourceCount: catalog.plugins.length, hasSha: Boolean(payload.sha) });
     return { catalog, sha: payload.sha || null, exists: true };
   } catch (error) {
     if (error instanceof ApiError && error.code === "NOT_FOUND") {
+      debugLog("Catalog file does not exist; using empty catalog");
       return { catalog: { schemaVersion: 1, updatedAt: new Date().toISOString(), plugins: [] }, sha: null, exists: false };
     }
+    debugError("Catalog load failed", { status: error?.status, code: error?.code, message: error?.message });
     throw error;
   }
 }
 
 export function saveCatalog(token, catalog, sha, message) {
   const write = async () => {
+    debugLog("Catalog write started", { message, hasSha: Boolean(sha), resourceCount: catalog.plugins?.length || 0 });
     const normalized = normalizeCatalog({ ...catalog, updatedAt: new Date().toISOString() });
     const body = {
       message,
@@ -159,6 +189,7 @@ export function saveCatalog(token, catalog, sha, message) {
       body: JSON.stringify(body)
     });
     const payload = await response.json();
+    debugLog("Catalog write succeeded", { hasNewSha: Boolean(payload.content?.sha) });
     return { catalog: normalized, sha: payload.content?.sha || sha || null, commit: payload.commit || null };
   };
   const result = catalogWriteQueue.then(write, write);
@@ -167,15 +198,18 @@ export function saveCatalog(token, catalog, sha, message) {
 }
 
 export async function listArchivePaths(accessToken) {
+  debugLog("Archive path listing started", { repository: HF_REPO_NAME });
   const paths = [];
   const files = await hub.listFiles({ repo: HF_REPO, accessToken, recursive: true });
   for await (const file of files) {
     if (file?.path) paths.push(file.path);
   }
+  debugLog("Archive path listing completed", { count: paths.length });
   return paths;
 }
 
 export async function uploadArchive(accessToken, path, blob, commitTitle, onProgress) {
+  debugLog("Archive upload started", { path, sizeBytes: blob?.size || 0 });
   const events = await hub.uploadFilesWithProgress({
     repo: HF_REPO,
     accessToken,
@@ -187,17 +221,24 @@ export async function uploadArchive(accessToken, path, blob, commitTitle, onProg
   let lastEvent = null;
   for await (const event of events) {
     lastEvent = event;
+    debugLog("Archive upload progress", { path, event: typeof event === "string" ? event : event?.status || event?.type || "progress" });
     onProgress?.(event);
   }
+  debugLog("Archive upload completed", { path, sizeBytes: blob?.size || 0 });
   return lastEvent;
 }
 
 export async function downloadArchive(accessToken, path) {
+  debugLog("Archive download started", { path });
   const blob = await hub.downloadFile({ repo: HF_REPO, path, accessToken });
   if (!blob) throw new ApiError("The archive was not found in the Hugging Face Dataset.", 404, "NOT_FOUND");
+  debugLog("Archive download completed", { path, sizeBytes: blob.size || 0 });
   return blob;
 }
 
 export async function deleteArchive(accessToken, path) {
-  return hub.deleteFile({ repo: HF_REPO, accessToken, path });
+  debugLog("Archive deletion started", { path });
+  const result = await hub.deleteFile({ repo: HF_REPO, accessToken, path });
+  debugLog("Archive deletion completed", { path });
+  return result;
 }

@@ -14,6 +14,10 @@ import { buildArchive, inspectZip, readZipText } from "./admin-zip.js";
 (function () {
   "use strict";
 
+  const debugLog = (message, details) => window.AEManagerDebug?.log(message, details);
+  const debugError = (message, details) => window.AEManagerDebug?.error(message, details);
+  debugLog("Admin module loaded");
+
   const TYPE_VALUES = ["plugin", "script", "preset", "cep-extension", "installer"];
   const TARGET_VALUES = ["AE_PLUGINS", "AE_SCRIPTS", "AE_SCRIPTS_STARTUP", "AE_PRESETS", "AE_CEP_EXTENSIONS", "CUSTOM"];
   const INSTALLER_TYPES = ["exe", "msi", "reg"];
@@ -210,27 +214,46 @@ import { buildArchive, inspectZip, readZipText } from "./admin-zip.js";
   }
 
   async function connect() {
+    debugLog("Connect button handler started");
     const githubToken = $("#github-token")?.value.trim();
     const hfToken = $("#hf-token")?.value.trim();
     const button = $("#admin-form button[type=submit]");
     const status = $("#form-status");
+    debugLog("Credentials read from form", { githubPresent: Boolean(githubToken), huggingFacePresent: Boolean(hfToken) });
     if (!githubToken || !hfToken) {
       if (status) status.textContent = t("form.enterBothTokens");
+      debugLog("Connection stopped: both fields are required");
       return;
     }
     setBusy(button, true);
-    if (status) status.textContent = "";
+    if (status) status.textContent = t("form.verifying");
     try {
+      debugLog("Connection verification requested");
       await verifyConnections(githubToken, hfToken);
+      debugLog("Connection verification succeeded in admin module");
       state.githubToken = githubToken;
       state.hfToken = hfToken;
-      $("#login-view").hidden = true;
-      $("#dashboard-view").hidden = false;
+      debugLog("Dashboard reveal started");
+      const loginView = $("#login-view");
+      const dashboardView = $("#dashboard-view");
+      loginView.hidden = true;
+      loginView.setAttribute("hidden", "");
+      dashboardView.hidden = false;
+      dashboardView.removeAttribute("hidden");
+      debugLog("Dashboard DOM state updated", {
+        loginHidden: loginView.hidden,
+        dashboardHidden: dashboardView.hidden,
+        dashboardDisplay: getComputedStyle(dashboardView).display
+      });
       await refreshCatalog();
+      window.scrollTo(0, 0);
+      debugLog("Dashboard refresh finished");
     } catch (error) {
+      debugError("Connection handler failed", { name: error?.name, status: error?.status, service: error?.service, code: error?.code, message: error?.message });
       if (status) status.textContent = humanError(error);
     } finally {
       setBusy(button, false);
+      debugLog("Connect button handler finished");
     }
   }
 
@@ -249,6 +272,7 @@ import { buildArchive, inspectZip, readZipText } from "./admin-zip.js";
   }
 
   async function refreshCatalog() {
+    debugLog("Dashboard catalog refresh started");
     const loading = $("#catalog-loading");
     if (loading) loading.hidden = false;
     clearAlert();
@@ -256,10 +280,12 @@ import { buildArchive, inspectZip, readZipText } from "./admin-zip.js";
       const result = await loadCatalog(state.githubToken);
       state.catalog = result.catalog;
       state.catalogSha = result.sha;
+      debugLog("Dashboard catalog refresh succeeded", { resourceCount: result.catalog.plugins.length, hasSha: Boolean(result.sha) });
       $("#add-plugin-button").disabled = false;
       $("#empty-add-button").disabled = false;
       renderDashboard();
     } catch (error) {
+      debugError("Dashboard catalog refresh failed", { status: error?.status, code: error?.code, message: error?.message });
       showAlert(humanError(error), "error");
       state.catalog = null;
       $("#add-plugin-button").disabled = true;
@@ -267,6 +293,7 @@ import { buildArchive, inspectZip, readZipText } from "./admin-zip.js";
       renderDashboard();
     } finally {
       if (loading) loading.hidden = true;
+      debugLog("Dashboard catalog refresh finished");
     }
   }
 
@@ -911,9 +938,11 @@ import { buildArchive, inspectZip, readZipText } from "./admin-zip.js";
     $$('input[name=edit-timestamp-mode]').forEach((input) => input.addEventListener("change", () => { $("#edit-manual-timestamps").hidden = input.value !== "manual" || !input.checked; }));
     $("#add-mapping").addEventListener("click", () => { state.mappings.push({ source: "", target: "AE_PLUGINS", subPath: "" }); renderMappings(); updateManifestPreview(); });
     $("#add-installer").addEventListener("click", () => { state.installers.push({ source: "", type: "exe", runAt: "MANUAL" }); renderInstallers(); updateManifestPreview(); });
+    debugLog("Admin event handlers bound", { connectForm: Boolean($("#admin-form")), dashboardControls: Boolean($("#dashboard-view")) });
   }
 
   function init() {
+    debugLog("Admin init started", { readyState: document.readyState });
     const query = new URLSearchParams(window.location.search);
     if (query.has("github-token") || query.has("hf-token")) {
       const cleanUrl = new URL(window.location.href);
@@ -924,7 +953,8 @@ import { buildArchive, inspectZip, readZipText } from "./admin-zip.js";
     }
     bindPasswordToggles();
     bindFormEvents();
-    window.AEManagerI18n.init({ onLanguageChange: () => { bindPasswordToggles(); if (state.catalog) renderDashboard(); if (state.mode === "edit" && state.currentPlugin) renderExistingReleases(state.currentPlugin); syncDialogLabels(); renderMappings(); renderInstallers(); updateManifestPreview(); } });
+    window.AEManagerI18n.init({ onLanguageChange: () => { debugLog("Language changed", { language: document.documentElement.lang }); bindPasswordToggles(); if (state.catalog) renderDashboard(); if (state.mode === "edit" && state.currentPlugin) renderExistingReleases(state.currentPlugin); syncDialogLabels(); renderMappings(); renderInstallers(); updateManifestPreview(); } });
+    debugLog("Admin init finished", { i18nAvailable: Boolean(window.AEManagerI18n) });
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });

@@ -8,6 +8,7 @@
     <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/admin.css">
+    <script src="js/debug.js"></script>
     <script src="js/translations.js"></script>
     <script src="vendor/zip-2.8.13.min.js" defer></script>
     <script type="module" src="js/admin.js"></script>
@@ -86,6 +87,12 @@
             </button>
             <p class="form-status" id="form-status" role="status" aria-live="polite" data-i18n="admin.formNotice">Both services must be verified before the dashboard opens.</p>
           </form>
+          <details class="debug-panel" id="debug-panel">
+            <summary data-i18n="debug.title">Diagnostics log</summary>
+            <p data-i18n="debug.description">Safe technical events only. Access tokens are never displayed.</p>
+            <div class="debug-log" id="debug-log" role="log" aria-live="polite"></div>
+            <button class="text-button debug-clear" id="clear-debug" type="button" data-i18n="debug.clear">Clear log</button>
+          </details>
         </section>
       </main>
 
