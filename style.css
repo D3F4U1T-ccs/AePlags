@@ -1614,6 +1614,11 @@ button {
     pointer-events: none
 }
 
+/* --- Custom confirm dialog --- */
+.confirm-modal__message {
+    white-space: pre-line
+}
+
 @media(max-width:560px) {
     .commit-row {
         flex-wrap: wrap
