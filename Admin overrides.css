@@ -1,0 +1,64 @@
+/* ==========================================================
+   ADMIN PAGE — правки под макет
+   Вставь в САМЫЙ КОНЕЦ style.css (после всех остальных правил)
+   ========================================================== */
+
+/* ---------- Все размеры экрана ---------- */
+
+/* Заголовка «ADD RESOURCE» в макете нет: прячем визуально,
+   но оставляем в DOM (script.js меняет его текст).
+   Кнопки CATALOG / LOG OUT остаются в правом верхнем углу. */
+.editor-title-block{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.admin-page #plugin-editor .page-heading{justify-content:flex-end;margin-bottom:40px}
+
+/* DESCRIPTION: одна строка высотой 60px, как на макете */
+.admin-page .field textarea{height:60px;min-height:60px;padding-top:18px}
+
+/* PLUGIN TYPE: текст капсом, тёмная нативная стрелка/список */
+.admin-page .field select{text-transform:uppercase;color-scheme:dark}
+
+/* IMAGE PREVIEW теперь <label>: клик открывает выбор файла */
+.admin-page .poster-preview{cursor:pointer}
+.admin-page .poster-preview:hover{background:#a9a9a9}
+.admin-page .poster-preview img{position:absolute;inset:0}
+
+/* В строках ACTIONS нет подписи «kind · target» */
+.action-copy small{display:none}
+
+/* PUBLISH SETTINGS: свернуты под кнопкой PUBLISH */
+details.publish-settings{margin-top:48px;padding:0;background:transparent}
+details.publish-settings>summary{cursor:pointer;list-style:none;text-align:center;color:var(--muted);font-size:15px;letter-spacing:.06em}
+details.publish-settings>summary::-webkit-details-marker{display:none}
+details.publish-settings[open]>summary{margin-bottom:16px}
+details.publish-settings .publish-settings-body{background:#252e46;padding:20px}
+
+
+/* ---------- Только десктоп (от 721px) ---------- */
+@media(min-width:721px){
+
+  /* Сетка из 4 колонок под ширины макета: 445 / 416 / 159 / 100
+     Ряд 1: NAME | VERSION | TYPE (колонки 3–4)
+     Ряд 3: ID   | POSTER (колонки 2–3) | PREVIEW (колонка 4) */
+  .admin-page .form-grid{grid-template-columns:minmax(0,445fr) minmax(0,416fr) minmax(0,159fr) minmax(0,100fr)}
+  .admin-page .form-grid .field--name{grid-column:1}
+  .admin-page .form-grid .field--version{grid-column:2}
+  .admin-page .form-grid .field--type{grid-column:3 / 5}
+  .admin-page .form-grid .field--id{grid-column:1;align-self:center}
+  .admin-page .form-grid .field--poster{grid-column:2 / 4;align-self:center}
+  .admin-page .form-grid .poster-preview{grid-column:4}
+
+  /* Отступы вокруг подзаголовков */
+  .admin-page .tree-wrap{margin-top:16px}
+  .admin-page .tree-wrap .subheading{margin-top:16px}
+
+  /* ACTIONS: высота блока, текст строк, зазор между кнопками */
+  .admin-page .actions-list{min-height:526px}
+  .admin-page .action-number,
+  .admin-page .action-copy{font-size:22px}
+  .admin-page .action-controls{gap:17px}
+
+  /* PUBLISH: серая кнопка, крупнее текст, большой отступ сверху */
+  .admin-page .publish-wrap{margin-top:210px}
+  .admin-page .publish-wrap>.button{font-size:22px;background:var(--gray)}
+  .admin-page .publish-wrap>.button:hover{background:#555762}
+}

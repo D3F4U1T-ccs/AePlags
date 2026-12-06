@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Admin — AE Plags</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="./Resources/Favicon.ico" sizes="any" />
+</head>
+<body class="admin-page" data-page="admin">
+  <div class="site-shell">
+    <header class="navbar">
+      <a class="navbar__brand" href="index.html">AE\PLAGS</a>
+      <nav class="navbar__menu" aria-label="Primary navigation">
+        <a class="nav-item" href="index.html"><img class="nav-icon" src="Resources/Icons/Home%20icon.png" alt="Home"></a>
+        <a class="nav-item active" href="search.html"><img class="nav-icon" src="Resources/Icons/Search%20icon.png" alt="Search"></a>
+        <a class="nav-item" href="download.html"><img class="nav-icon" src="Resources/Icons/Download%20icon.png" alt="Download"></a>
+        <a class="nav-item" href="faq.html"><span class="nav-text">FAQ</span></a>
+        <a class="nav-item" href="contact.html"><span class="mail-icon" aria-hidden="true">✉</span></a>
+      </nav>
+      <div class="admin-area">
+        <span class="admin-status" data-admin-label></span>
+        <a class="navbar__admin" href="admin.html" data-admin-link title="Admin"><img class="nav-icon" src="Resources/Icons/Admin%20icon.png" alt="Admin"></a>
+      </div>
+    </header>
+
+    <main class="page-main">
+      <section id="admin-access" class="panel admin-access">
+        <h1>ADMIN ACCESS</h1>
+    <form id="admin-login-form">
+  <div class="field">
+    <div class="secret-field">
+      <!-- username" -->
+      <input id="github-token" type="text" autocomplete="username" required placeholder="GT TOKEN HERE">
+      <button type="button" class="toggle-secret" data-toggle-secret="#github-token">SHOW</button>
+    </div>
+  </div>
+  <div class="field">
+    <div class="secret-field">
+      <!-- пароль -->
+      <input id="hf-token" type="password" autocomplete="current-password" required placeholder="HF TOKEN HERE">
+      <button type="button" class="toggle-secret" data-toggle-secret="#hf-token">SHOW</button>
+    </div>
+  </div>
+  <div class="form-actions">
+    <button class="button button--primary" type="submit">CONTINUE</button>
+    <span id="admin-login-message" class="form-message"></span>
+  </div>
+</form>
+
+      </section>
+
+      <section id="admin-dashboard" class="hidden">
+        <nav class="admin-menu" aria-label="Admin sections">
+          <div class="admin-menu__tabs">
+            <button class="admin-tab is-active" type="button" data-admin-tab="add">ADD RESOURCE</button>
+            <button class="admin-tab" type="button" data-admin-tab="commits">COMMITS</button>
+          </div>
+          <div class="admin-menu__actions">
+            <a class="button button--subtle" href="search.html">CATALOG</a>
+            <button id="logout-button" class="button button--danger" type="button">LOG OUT</button>
+          </div>
+        </nav>
+
+      <section id="plugin-editor" data-admin-panel="add">
+        <div class="page-heading">
+          <div class="editor-title-block"><p class="section-kicker">ADMIN / CATALOG</p><h1 id="editor-title">ADD RESOURCE</h1></div>
+        </div>
+
+        <form id="plugin-form">
+          <div class="form-fields"><div class="form-grid">
+            <div class="field field--name"><label for="plugin-name">NAME</label><input id="plugin-name" required placeholder="PLUGIN NAME"></div>
+            <div class="field field--version"><label for="plugin-version">PLUGIN VERSION</label><input id="plugin-version" placeholder="OPTIONAL"></div>
+            <div class="field field--type"><label for="plugin-type">PLUGIN TYPE</label><select id="plugin-type"><option value="plugin">plugin</option><option value="script">script</option><option value="preset">preset</option><option value="pack">pack</option><option value="custom">custom</option></select><input id="plugin-custom-type" class="custom-type-input hidden" placeholder="WRITE CUSTOM TYPE"></div>
+            <div class="field field--full"><label for="plugin-description">DESCRIPTION</label><textarea id="plugin-description" placeholder="PLUGIN DESCRIPTION"></textarea></div>
+            <div class="field field--id"><label for="plugin-id">ID</label><input id="plugin-id" required placeholder="ID FOR PLUGIN"><small id="plugin-id-warning" class="field-warning hidden"></small></div>
+            <div class="field field--poster"><label for="plugin-poster">POSTER IMAGE</label><input id="plugin-poster" type="url" placeholder="PLUGIN IMAGE"></div>
+        
+            <label id="poster-preview" class="poster-preview" title="Click to upload an image">
+              <span>IMAGE<br>PREVIEW</span>
+              <img id="poster-preview-image" class="hidden" alt="Poster preview">
+              <input id="poster-file" class="file-input" type="file" accept="image/*">
+            </label>
+          </div></div>
+
+          <div class="tree-wrap"><button id="dropzone" class="dropzone" type="button"><span>UPLOAD PLUGIN FOLDER OR DRAG</span></button><input id="plugin-files" class="file-input" type="file" multiple webkitdirectory><div class="subheading">PLUGINS TREE EXPLORER</div><div id="file-tree" class="tree" aria-live="polite"><div class="tree-empty">EMPTY</div></div></div>
+          <div class="actions-panel"><div class="subheading">ACTIONS</div><div id="actions-list" class="actions-list"><div class="empty-actions">EMPTY</div></div></div>
+
+          <div id="validation-errors" class="validation-errors hidden"></div>
+          <div class="publish-wrap"><button class="button button--primary" type="submit">PUBLISH</button><button id="download-package" class="button button--subtle hidden" type="button">DOWNLOAD ZIP</button><div class="fixed-publish-target">TARGET: D3F4U1T-ccs/AePlags · Crynixx/AePlags</div><div id="publish-status" class="publish-status hidden"><span id="publish-label">PREPARING…</span><div class="progress"><i id="publish-progress"></i></div></div></div>
+
+         
+        </form>
+      </section>
+
+      <section id="commits-panel" data-admin-panel="commits" class="hidden">
+        <div class="commits-heading">
+          <div><p class="section-kicker">ADMIN / HISTORY</p><h1>COMMITS</h1></div>
+          <div class="commits-heading__actions">
+            <button id="commits-refresh" class="button button--subtle" type="button">REFRESH</button>
+            <button id="commits-squash" class="button button--danger" type="button">SQUASH ALL</button>
+          </div>
+        </div>
+        <div id="branches-list" class="branches-list"></div>
+        <div id="commits-status" class="form-message"></div>
+        <div id="commits-list" class="commits-list"><div class="empty-actions">LOADING…</div></div>
+      </section>
+      </section>
+    </main>
+  </div>
+
+  <div id="copy-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="copy-modal-title">
+    <section class="modal"><h2 id="copy-modal-title">COPY TO FOLDER</h2><p>Select a known After Effects destination or enter your own path.</p><select id="copy-destination"><option value="cep">CEP extensions</option><option value="mediacore">MediaCore</option><option value="plugins">After Effects Plug-ins</option><option value="scripts">After Effects Scripts</option><option value="scriptui">ScriptUI Panels</option><option value="custom">Custom folder</option></select><input id="copy-custom-path" class="hidden" placeholder="C:\\path\\to\\folder"><div class="modal-actions"><button id="copy-cancel" class="button button--subtle" type="button">CANCEL</button><button id="copy-confirm" class="button button--primary" type="button">ADD ACTION</button></div></section>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>FAQ — AE Plags</title>
+    <link rel="stylesheet" href="style.css" />
+      <link rel="icon" href="./Resources/Favicon.ico" sizes="any" />
+  </head>
+  <body data-page="faq">
+    <div class="site-shell">
+      <header class="navbar">
+        <a class="brand" href="index.html">AE\PLAGS</a>
+        <nav class="navbar__menu" aria-label="Primary navigation">
+          <a class="nav-item" href="index.html"
+            ><img src="Resources/Icons/Home%20icon.png" alt="Home" /></a
+          ><a class="nav-item" href="search.html"
+            ><img src="Resources/Icons/Search%20icon.png" alt="Search" /></a
+          ><a class="nav-item" href="download.html"
+            ><img src="Resources/Icons/Download%20icon.png" alt="Download" /></a
+          ><a class="nav-item active" href="faq.html"
+            ><span class="nav-text">FAQ</span></a
+          ><a class="nav-item" href="contact.html"
+            ><span class="mail-icon" aria-hidden="true">✉</span></a
+          >
+        </nav>
+        <div class="admin-area">
+          <span class="admin-status" data-admin-label></span>
+          <a class="admin-indicator" href="admin.html" data-admin-link title="Admin"
+            ><img src="Resources/Icons/Admin%20icon.png" alt="Admin"
+          /></a>
+        </div>
+      </header>
+      <main class="page-main">
+        <div class="page-heading">
+          <div>
+            <p class="section-kicker">HELP CENTER</p>
+            <h1>Frequently asked.</h1>
+            <p>The short version of how AE Plags is meant to work.</p>
+          </div>
+        </div>
+        <section class="faq-list">
+          <article class="faq-item">
+            <h2>What is AE Plags?</h2>
+            <p>
+              A focused catalog for After Effects plugins, scripts, presets and
+              packs, paired with a future Windows installer utility.
+            </p>
+          </article>
+          <article class="faq-item">
+            <h2>Where are the archives stored?</h2>
+            <p>
+              The planned architecture keeps public metadata in GitHub and
+              resource archives in a Hugging Face Dataset. This static phase
+              does not connect either API yet.
+            </p>
+          </article>
+          <article class="faq-item">
+            <h2>Can every resource be installed automatically?</h2>
+            <p>
+              Many can. Each resource will eventually carry a manifest
+              describing copy, open, pause-for-instructions and installer
+              actions. Manual installation remains available when a resource
+              needs it.
+            </p>
+          </article>
+        </section>
+      </main>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
