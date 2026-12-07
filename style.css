@@ -796,7 +796,15 @@ button {
 }
 
 .action-menu button.is-danger {
-    color: #e06a72
+    color: #fff;
+    background: #8f1f27;
+    margin-top: 5px;
+    border-top: 1px solid #616576;
+    font-weight: 700
+}
+
+.action-menu button.is-danger:hover {
+    background: #b0232d
 }
 
 .download-box {
