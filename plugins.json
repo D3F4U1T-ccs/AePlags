@@ -10,5 +10,18 @@
     "archiveUrl": "https://huggingface.co/datasets/Crynixx/AePlags/resolve/main/break-it.zip?download=true",
     "manifestPath": "manifest.json",
     "updatedAt": "2026-12-07T20:03:43.172Z"
+  },
+  {
+    "id": "atomx",
+    "name": "AtomX",
+    "version": "3.0.9",
+    "type": "custom",
+    "customType": "Extension",
+    "description": "Acts as a visual library and asset manager inside After Effects and Premiere Pro. It lets you browse, live-preview (including audio), and apply pre-made motion graphics packages—such as transitions, titles, shape elements, VFX overlays, and sound effects—with a single click. It also includes a built-in customizer to tweak colors, text, and animation duration directly from the panel.",
+    "poster": "https://i.ytimg.com/vi/Cmq0ToqZZns/maxresdefault.jpg",
+    "archivePath": "atomx.zip",
+    "archiveUrl": "https://huggingface.co/datasets/Crynixx/AePlags/resolve/main/atomx.zip?download=true",
+    "manifestPath": "manifest.json",
+    "updatedAt": "2026-12-07T21:06:18.975Z"
   }
 ]
