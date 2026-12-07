@@ -49,5 +49,18 @@
     "archiveUrl": "https://huggingface.co/datasets/Crynixx/AePlags/resolve/main/flow.zip?download=true",
     "manifestPath": "manifest.json",
     "updatedAt": "2026-12-07T21:14:39.170Z"
+  },
+  {
+    "id": "mate-for-ae",
+    "name": "MATE for AE",
+    "version": "v2.3.0",
+    "type": "custom",
+    "customType": "Extension",
+    "description": "Acts as an AI assistant inside After Effects that executes tasks from plain text prompts. In Agent Mode, it directly modifies your project—staggering layers, replacing text, adding animations, importing data from CSV/JSON files, and managing the render queue. In Script Mode, it writes custom expressions and ExtendScript code that you can save into a reusable library.",
+    "poster": "https://www.psdly.co.uk/wp-content/uploads/2026/07/Aescripts-MATE-for-AE-v2.1.0.jpg",
+    "archivePath": "mate-for-ae.zip",
+    "archiveUrl": "https://huggingface.co/datasets/Crynixx/AePlags/resolve/main/mate-for-ae.zip?download=true",
+    "manifestPath": "manifest.json",
+    "updatedAt": "2026-12-07T21:17:54.865Z"
   }
 ]
