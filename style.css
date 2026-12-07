@@ -1611,7 +1611,7 @@ button {
 #commits-panel.is-busy .commit-controls .button,
 #commits-panel.is-busy .commits-heading__actions .button {
     opacity: .45;
-    pointer-events: none
+    cursor: progress
 }
 
 /* --- Custom confirm dialog --- */
