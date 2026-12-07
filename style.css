@@ -658,6 +658,21 @@ button {
     color: #8398bd
 }
 
+.tree-action-tag {
+    margin-left: auto;
+    font-size: 13px;
+    letter-spacing: .5px;
+    padding: 1px 9px;
+    border: 1px solid #3f7d4f;
+    border-radius: 10px;
+    color: #7bd693
+}
+
+.tree-action-tag--none {
+    border-color: #5a4247;
+    color: #b07a82
+}
+
 .actions-panel {
     margin-top: 10px;
     padding: 0;
@@ -778,6 +793,10 @@ button {
 
 .action-menu button:hover {
     background: #30313a
+}
+
+.action-menu button.is-danger {
+    color: #e06a72
 }
 
 .download-box {
