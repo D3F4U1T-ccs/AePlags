@@ -36,5 +36,18 @@
     "archiveUrl": "https://huggingface.co/datasets/Crynixx/AePlags/resolve/main/chatty.zip?download=true",
     "manifestPath": "manifest.json",
     "updatedAt": "2026-12-07T21:11:30.649Z"
+  },
+  {
+    "id": "flow",
+    "name": "Flow",
+    "version": "1.5.2",
+    "type": "custom",
+    "customType": "Extension",
+    "description": "Replaces After Effects' default Graph Editor with a clean, visual cubic-bezier curve editor and preset library. It lets you shape animation curves with simple handles, save your own custom easing presets, apply curves to multiple keyframes at once, convert curves into expressions, and copy/paste CSS cubic-bezier values.",
+    "poster": "https://i.ytimg.com/vi/sOyB3zunFlk/maxresdefault.jpg?sqp=-oaymwEmCIAKENAF8quKqQMa8AEB-AH-CYAC0AWKAgwIABABGDogVyhlMA8=&rs=AOn4CLB-x0VHEebeGYY60T8XHMCgPWURqg",
+    "archivePath": "flow.zip",
+    "archiveUrl": "https://huggingface.co/datasets/Crynixx/AePlags/resolve/main/flow.zip?download=true",
+    "manifestPath": "manifest.json",
+    "updatedAt": "2026-12-07T21:14:39.170Z"
   }
 ]
