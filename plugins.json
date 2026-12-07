@@ -75,5 +75,17 @@
     "archiveUrl": "https://huggingface.co/datasets/Crynixx/AePlags/resolve/main/motion-reaction-2.zip?download=true",
     "manifestPath": "manifest.json",
     "updatedAt": "2026-12-07T21:21:15.316Z"
+  },
+  {
+    "id": "wiggle",
+    "name": "Wiggle",
+    "version": "unknown",
+    "type": "plugin",
+    "description": "Provides a visual, no-code interface for applying and customizing wiggle animations on Position, Rotation, and Scale. It features a real-time interactive preview inside the panel, lets you create seamlessly looping wiggles, split X/Y/Z axes, save custom presets, and read existing wiggle expressions back into the UI.",
+    "poster": "https://i.pinimg.com/originals/70/90/ef/7090efbd601a0908706768850aa132ab.jpg",
+    "archivePath": "wiggle.zip",
+    "archiveUrl": "https://huggingface.co/datasets/Crynixx/AePlags/resolve/main/wiggle.zip?download=true",
+    "manifestPath": "manifest.json",
+    "updatedAt": "2026-12-07T21:25:58.554Z"
   }
 ]
