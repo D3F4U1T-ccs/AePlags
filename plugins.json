@@ -23,5 +23,18 @@
     "archiveUrl": "https://huggingface.co/datasets/Crynixx/AePlags/resolve/main/atomx.zip?download=true",
     "manifestPath": "manifest.json",
     "updatedAt": "2026-12-07T21:06:18.975Z"
+  },
+  {
+    "id": "chatty",
+    "name": "Chatty",
+    "version": "1.2.1",
+    "type": "custom",
+    "customType": "Extension",
+    "description": "Automatically generates fully animated, editable chat conversations inside After Effects. You write the dialogue, assign avatars, and attach emojis, images, videos, GIFs, or audio waveforms inside the panel. Then, you pick a visual preset (such as iMessage, WhatsApp, Signal, or WeChat), and it builds a structured, ready-to-tweak composition.",
+    "poster": "https://i.ytimg.com/vi/Icoj70B8wNI/maxresdefault.jpg",
+    "archivePath": "chatty.zip",
+    "archiveUrl": "https://huggingface.co/datasets/Crynixx/AePlags/resolve/main/chatty.zip?download=true",
+    "manifestPath": "manifest.json",
+    "updatedAt": "2026-12-07T21:11:30.649Z"
   }
 ]
