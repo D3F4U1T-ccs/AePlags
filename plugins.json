@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "id": "break-it",
+    "name": "Break It!",
+    "version": "1.5.0",
+    "type": "plugin",
+    "description": "Shatters and breaks apart any layer—such as text, logos, images, or video footage—into customizable pieces in just a few clicks. It lets you control the number of fragments, piece thickness (extrusion depth), gravity, explosion force direction, and break timing using timeline markers. You can also trigger multiple breaks in different spots on the same object.",
+    "poster": "https://ia600704.us.archive.org/29/items/1723-break-it-v-1.1.2-after-effects-1000x-1500-1000x-1333/1723_break-it-v1.1.2-after-effects_1000x1500_1000x1333.webp",
+    "archivePath": "break-it.zip",
+    "archiveUrl": "https://huggingface.co/datasets/Crynixx/AePlags/resolve/main/break-it.zip?download=true",
+    "manifestPath": "manifest.json",
+    "updatedAt": "2026-12-07T20:03:43.172Z"
+  }
+]
