@@ -235,5 +235,17 @@
     "archiveUrl": "https://huggingface.co/datasets/Crynixx/AePlags/resolve/main/colorllama.zip?download=true",
     "manifestPath": "manifest.json",
     "updatedAt": "2026-12-08T18:49:59.265Z"
+  },
+  {
+    "id": "cosmic",
+    "name": "Cosmic",
+    "version": "unknown",
+    "type": "plugin",
+    "description": "Turns text and shape layers into cinematic, animated thermal-style gradients inside After Effects and Premiere Pro. It features curated color palettes alongside built-in glow, optical lens diffusion, depth fields, bulge distortion, organic turbulence, film grain, and seamless looping controls.",
+    "poster": "https://i.ytimg.com/vi/8Lz5HPKg0Eo/maxresdefault.jpg",
+    "archivePath": "cosmic.zip",
+    "archiveUrl": "https://huggingface.co/datasets/Crynixx/AePlags/resolve/main/cosmic.zip?download=true",
+    "manifestPath": "manifest.json",
+    "updatedAt": "2026-12-08T18:52:46.487Z"
   }
 ]
