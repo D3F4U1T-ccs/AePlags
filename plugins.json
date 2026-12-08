@@ -186,5 +186,18 @@
     "archiveUrl": "https://huggingface.co/datasets/Crynixx/AePlags/resolve/main/prismatic.zip?download=true",
     "manifestPath": "manifest.json",
     "updatedAt": "2026-12-08T18:29:11.072Z"
+  },
+  {
+    "id": "rsmb",
+    "name": "RSMB",
+    "version": "4.12",
+    "type": "custom",
+    "customType": "Extension",
+    "description": "Automatically adds realistic motion blur to video footage, 3D renders, and animations by tracking pixel movement from frame to frame. It requires no manual masking or motion vectors (though it also includes a Vector mode if you want to feed it 3D motion passes), and lets you control the blur amount, sensitivity, and shutter angle.",
+    "poster": "https://i.ytimg.com/vi/rBa8kmP2ebs/maxresdefault.jpg",
+    "archivePath": "rsmb.zip",
+    "archiveUrl": "https://huggingface.co/datasets/Crynixx/AePlags/resolve/main/rsmb.zip?download=true",
+    "manifestPath": "manifest.json",
+    "updatedAt": "2026-12-08T18:32:22.903Z"
   }
 ]
