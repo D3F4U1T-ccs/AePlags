@@ -319,5 +319,17 @@
     "archiveUrl": "https://huggingface.co/datasets/Crynixx/AePlags/resolve/main/shutter-drag.zip?download=true",
     "manifestPath": "manifest.json",
     "updatedAt": "2026-12-08T19:10:50.633Z"
+  },
+  {
+    "id": "sapphire",
+    "name": "Sapphire",
+    "version": "19.01",
+    "type": "plugin",
+    "description": "Adds a flagship collection of over 270 high-end visual effects, transitions, and 3,000+ presets directly into After Effects. It includes industry-standard glows, lens flares, lighting beams, shakes, warps, analog film burns, glitches, a node-based Effect and Transition Builder, and integrated Mocha planar tracking for masking inside effects.",
+    "poster": "https://i.ytimg.com/vi/lBN2Y7L8-ho/maxresdefault.jpg",
+    "archivePath": "sapphire.zip",
+    "archiveUrl": "https://huggingface.co/datasets/Crynixx/AePlags/resolve/main/sapphire.zip?download=true",
+    "manifestPath": "manifest.json",
+    "updatedAt": "2026-12-08T19:16:32.323Z"
   }
 ]
