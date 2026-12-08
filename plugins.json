@@ -70,11 +70,11 @@
     "type": "custom",
     "customType": "Extension",
     "description": "Automatically generates stylized motion trails, streaks, liquid droplets, and secondary physics reactions on shape, text, or pre-comp layers. It includes two main modes—Static (for stationary objects) and Dynamic (for keyframed moving objects)—with 14 built-in motion styles, including anime-inspired pixel effects and smooth morphing trails. Everything is controlled through a single controller without cluttering your timeline with extra layers.",
-    "poster": "https://avatars.mds.yandex.net/i?id=38a1e2361e9ae58ab458825470b022b76138db7e-5859160-images-thumbs&n=13",
+    "poster": "https://i.ytimg.com/vi/b0svD_JJnqI/maxresdefault.jpg",
     "archivePath": "motion-reaction-2.zip",
     "archiveUrl": "https://huggingface.co/datasets/Crynixx/AePlags/resolve/main/motion-reaction-2.zip?download=true",
     "manifestPath": "manifest.json",
-    "updatedAt": "2026-12-07T21:21:15.316Z"
+    "updatedAt": "2026-12-08T06:03:16.324Z"
   },
   {
     "id": "wiggle",
