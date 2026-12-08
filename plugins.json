@@ -395,13 +395,13 @@
   {
     "id": "twitch",
     "name": "Twitch",
-    "version": "1.1",
+    "version": "unknown",
     "type": "plugin",
     "description": "Synchronizes random, chaotic visual bursts across six core operators—Blur, Color, Light, Scale, Slide, and Time—all driven by a master Amount and Speed controller. It includes built-in motion blur, edge mirroring for smooth camera shakes, and a behavioral timeline graph to trigger bursts at exact moments.",
-    "poster": "https://avatars.mds.yandex.net/i?id=f47eee488aace6ddb5696a04d8885c452918d982-5433181-images-thumbs&n=13",
+    "poster": "https://i.ytimg.com/vi/tCkUHwo-sXM/maxresdefault.jpg",
     "archivePath": "twitch.zip",
     "archiveUrl": "https://huggingface.co/datasets/Crynixx/AePlags/resolve/main/twitch.zip?download=true",
     "manifestPath": "manifest.json",
-    "updatedAt": "2026-12-08T19:32:00.320Z"
+    "updatedAt": "2026-12-08T19:34:02.942Z"
   }
 ]
