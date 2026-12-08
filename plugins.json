@@ -247,5 +247,17 @@
     "archiveUrl": "https://huggingface.co/datasets/Crynixx/AePlags/resolve/main/cosmic.zip?download=true",
     "manifestPath": "manifest.json",
     "updatedAt": "2026-12-08T18:52:46.487Z"
+  },
+  {
+    "id": "flowr",
+    "name": "Flowr",
+    "version": "unknown",
+    "type": "plugin",
+    "description": "Generates GPU-accelerated, gradient-colored 3D strands and wires that grow and flow across the surface of text layers, images with alpha, 3D OBJ models, or built-in primitives. You shape their movement using multiple force fields—including curl noise, directional vectors, normal vectors, and surface attraction—each with length ramps to control how strands behave from root to tip, plus depth of field and image-based coloring.",
+    "poster": "https://i.ytimg.com/vi/uczN_Sc2PSU/maxresdefault.jpg",
+    "archivePath": "flowr.zip",
+    "archiveUrl": "https://huggingface.co/datasets/Crynixx/AePlags/resolve/main/flowr.zip?download=true",
+    "manifestPath": "manifest.json",
+    "updatedAt": "2026-12-08T18:55:08.149Z"
   }
 ]
