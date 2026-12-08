@@ -112,5 +112,17 @@
     "archiveUrl": "https://huggingface.co/datasets/Crynixx/AePlags/resolve/main/bcc.zip?download=true",
     "manifestPath": "manifest.json",
     "updatedAt": "2026-12-08T17:57:46.470Z"
+  },
+  {
+    "id": "fxconsole",
+    "name": "FXConsole",
+    "version": "1.0.5",
+    "type": "plugin",
+    "description": "Adds a fast, keyboard-triggered search bar (Ctrl + Space) directly over your composition window. It lets you type to instantly find and apply effects or presets, create custom shortcuts, save and compare composition snapshots, and export single-frame PNG/JPG screenshots straight to your clipboard or desktop.",
+    "poster": "https://i.ytimg.com/vi/frk6nj_GPMM/maxresdefault.jpg",
+    "archivePath": "fxconsole.zip",
+    "archiveUrl": "https://huggingface.co/datasets/Crynixx/AePlags/resolve/main/fxconsole.zip?download=true",
+    "manifestPath": "manifest.json",
+    "updatedAt": "2026-12-08T18:08:03.906Z"
   }
 ]
