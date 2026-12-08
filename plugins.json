@@ -271,5 +271,17 @@
     "archiveUrl": "https://huggingface.co/datasets/Crynixx/AePlags/resolve/main/grid-engine-pro.zip?download=true",
     "manifestPath": "manifest.json",
     "updatedAt": "2026-12-08T18:57:36.903Z"
+  },
+  {
+    "id": "marbling",
+    "name": "Marbling",
+    "version": "1.0.0",
+    "type": "plugin",
+    "description": "Turns any layer—such as video footage, photos, text, or shapes—into paint floating on water using a real-time 2D fluid simulation. It lets you push, stir, and fold pixels into organic marbled patterns using four distinct fluid controls: Turbulence (curl noise and swirls), Fluid Map, a Mixer tool, and custom Flow Paths.",
+    "poster": "https://i.ytimg.com/vi/SXR8PL3VvqY/maxresdefault.jpg",
+    "archivePath": "marbling.zip",
+    "archiveUrl": "https://huggingface.co/datasets/Crynixx/AePlags/resolve/main/marbling.zip?download=true",
+    "manifestPath": "manifest.json",
+    "updatedAt": "2026-12-08T18:59:13.732Z"
   }
 ]
