@@ -415,5 +415,17 @@
     "archiveUrl": "https://huggingface.co/datasets/Crynixx/AePlags/resolve/main/twixtor.zip?download=true",
     "manifestPath": "manifest.json",
     "updatedAt": "2026-12-08T19:37:28.712Z"
+  },
+  {
+    "id": "vibrance",
+    "name": "Vibrance",
+    "version": "unknown",
+    "type": "plugin",
+    "description": "yers while preserving rich midtone and core gradients. It also features a built-in Matte Alpha tool (unmultiply) that automatically removes black backgrounds from stock footage and prevents washed-out gray edges when feathering masks.",
+    "poster": "https://i.ytimg.com/vi/BgTNtuCiHhA/maxresdefault.jpg",
+    "archivePath": "vibrance.zip",
+    "archiveUrl": "https://huggingface.co/datasets/Crynixx/AePlags/resolve/main/vibrance.zip?download=true",
+    "manifestPath": "manifest.json",
+    "updatedAt": "2026-12-08T19:39:43.521Z"
   }
 ]
