@@ -161,5 +161,17 @@
     "archiveUrl": "https://huggingface.co/datasets/Crynixx/AePlags/resolve/main/motion-bro-5.zip?download=true",
     "manifestPath": "manifest.json",
     "updatedAt": "2026-12-08T18:16:44.163Z"
+  },
+  {
+    "id": "optical-flares",
+    "name": "Optical Flares",
+    "version": "2",
+    "type": "plugin",
+    "description": "Generates and animates realistic, customizable 3D lens flares directly inside After Effects. It includes a built-in visual flare designer with 60+ presets, supports real camera textures, links to After Effects 3D lights, tracks bright spots in your footage (luminance tracking), and automatically hides flares behind 3D layers (3D occlusion).",
+    "poster": "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/i/153e6660-5cc6-4cda-97b1-43d799380967/d5ma964-f03ac7f2-d062-4550-a555-0b8fbc81192f.jpg/v1/fill/w_1193,h_670,q_70,strp/optical_flares_by_dandosdesigns_d5ma964-pre.jpg",
+    "archivePath": "optical-flares.zip",
+    "archiveUrl": "https://huggingface.co/datasets/Crynixx/AePlags/resolve/main/optical-flares.zip?download=true",
+    "manifestPath": "manifest.json",
+    "updatedAt": "2026-12-08T18:23:35.302Z"
   }
 ]
