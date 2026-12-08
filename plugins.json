@@ -100,5 +100,17 @@
     "archiveUrl": "https://huggingface.co/datasets/Crynixx/AePlags/resolve/main/animation-composer-3.zip?download=true",
     "manifestPath": "manifest.json",
     "updatedAt": "2026-12-08T17:45:55.784Z"
+  },
+  {
+    "id": "bcc",
+    "name": "BCC",
+    "version": "16.0.3",
+    "type": "plugin",
+    "description": "Adds a massive all-in-one collection of over 300 visual effects, 40+ transitions, and 5,000+ presets directly into After Effects. It covers stylized glows and lens flares, particle generation (Particle Illusion), 3D titling (Title Studio), chroma keying (Primatte Studio), image restoration (denoising, upscaling, retiming), and built-in Mocha planar tracking for masking inside every effect.",
+    "poster": "https://i.ytimg.com/vi/SvKQlUVbYW8/maxresdefault.jpg",
+    "archivePath": "bcc.zip",
+    "archiveUrl": "https://huggingface.co/datasets/Crynixx/AePlags/resolve/main/bcc.zip?download=true",
+    "manifestPath": "manifest.json",
+    "updatedAt": "2026-12-08T17:57:46.470Z"
   }
 ]
