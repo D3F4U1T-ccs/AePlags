@@ -403,5 +403,17 @@
     "archiveUrl": "https://huggingface.co/datasets/Crynixx/AePlags/resolve/main/twitch.zip?download=true",
     "manifestPath": "manifest.json",
     "updatedAt": "2026-12-08T19:34:02.942Z"
+  },
+  {
+    "id": "twixtor",
+    "name": "Twixtor",
+    "version": "unknown",
+    "type": "plugin",
+    "description": "Slows down, speeds up, or converts the frame rate of video footage by analyzing pixel movement between frames and synthesizing brand-new, interpolated frames using proprietary optical flow tracking. It includes speed percentage or frame-number keyframing, motion sensitivity controls, and mask/tracking-point guidance in the Pro version to prevent background warping.",
+    "poster": "https://i.ytimg.com/vi/5HPGkd5yxgg/maxresdefault.jpg",
+    "archivePath": "twixtor.zip",
+    "archiveUrl": "https://huggingface.co/datasets/Crynixx/AePlags/resolve/main/twixtor.zip?download=true",
+    "manifestPath": "manifest.json",
+    "updatedAt": "2026-12-08T19:37:28.712Z"
   }
 ]
