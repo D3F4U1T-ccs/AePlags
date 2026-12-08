@@ -211,5 +211,17 @@
     "archiveUrl": "https://huggingface.co/datasets/Crynixx/AePlags/resolve/main/saber.zip?download=true",
     "manifestPath": "manifest.json",
     "updatedAt": "2026-12-08T18:36:16.682Z"
+  },
+  {
+    "id": "ae-clouds",
+    "name": "AE Clouds",
+    "version": "1.0.0",
+    "type": "plugin",
+    "description": "Renders real, ray-marched volumetric 3D clouds, ground fog, and low mist directly inside After Effects. It lets you position and shape clouds in 3D space (in meters), link them to null objects, orbit or fly your standard AE camera around them, and light them with a customizable sun light. It includes 8 presets ranging from photorealistic cumulus clouds to stylized anime cel shading, plus a companion AE Clouds Sky Match effect to automatically match existing footage lighting.",
+    "poster": "https://i.ytimg.com/vi/s4Sl9GGyJE8/maxresdefault.jpg",
+    "archivePath": "ae-clouds.zip",
+    "archiveUrl": "https://huggingface.co/datasets/Crynixx/AePlags/resolve/main/ae-clouds.zip?download=true",
+    "manifestPath": "manifest.json",
+    "updatedAt": "2026-12-08T18:48:37.300Z"
   }
 ]
