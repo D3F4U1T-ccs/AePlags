@@ -367,5 +367,17 @@
     "archiveUrl": "https://huggingface.co/datasets/Crynixx/AePlags/resolve/main/loopflow.zip?download=true",
     "manifestPath": "manifest.json",
     "updatedAt": "2026-12-08T19:25:06.589Z"
+  },
+  {
+    "id": "nebulosity",
+    "name": "Nebulosity",
+    "version": "unknown",
+    "type": "plugin",
+    "description": "Generates real, ray-marched 3D volumes—such as cosmic nebulas, galaxies, clouds, and smoke—directly inside After Effects. You shape the volume using a bounding box or sphere, mask or extrude it with custom layers, blend up to three noise layers (Volume, Spiral, Worley, Inverted FBM), and colorize it with gradients, point lights, stars, and Z-buffer depth composing.",
+    "poster": "https://i.ytimg.com/vi/gDelEiZ946Y/maxresdefault.jpg",
+    "archivePath": "nebulosity.zip",
+    "archiveUrl": "https://huggingface.co/datasets/Crynixx/AePlags/resolve/main/nebulosity.zip?download=true",
+    "manifestPath": "manifest.json",
+    "updatedAt": "2026-12-08T19:26:56.272Z"
   }
 ]
