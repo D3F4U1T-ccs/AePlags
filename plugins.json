@@ -87,5 +87,18 @@
     "archiveUrl": "https://huggingface.co/datasets/Crynixx/AePlags/resolve/main/wiggle.zip?download=true",
     "manifestPath": "manifest.json",
     "updatedAt": "2026-12-08T06:05:40.933Z"
+  },
+  {
+    "id": "animation-composer-3",
+    "name": "Animation Composer 3",
+    "version": "3.0.8",
+    "type": "custom",
+    "customType": "Extension",
+    "description": "Uses local AI processing to split any song or video audio track into two separate, perfectly synced stems—isolated vocals and clean instrumentals—with a single click. It runs completely offline on your computer with no cloud uploads or file length limits, automatically placing the separated WAV tracks onto your timeline.",
+    "poster": "https://voltagetutorials.com/wp-content/uploads/2021/03/Install-And-Download-Animation-Composer-3-2021-Updates.jpg",
+    "archivePath": "animation-composer-3.zip",
+    "archiveUrl": "https://huggingface.co/datasets/Crynixx/AePlags/resolve/main/animation-composer-3.zip?download=true",
+    "manifestPath": "manifest.json",
+    "updatedAt": "2026-12-08T17:45:55.784Z"
   }
 ]
