@@ -307,5 +307,17 @@
     "archiveUrl": "https://huggingface.co/datasets/Crynixx/AePlags/resolve/main/scaleup.zip?download=true",
     "manifestPath": "manifest.json",
     "updatedAt": "2026-12-08T19:08:29.103Z"
+  },
+  {
+    "id": "shutter-drag",
+    "name": "Shutter Drag",
+    "version": "unknown",
+    "type": "plugin",
+    "description": "Turns regular video footage into realistic slow-shutter motion and Wong Kar-wai–style step-printed frames without changing your clip's duration. It uses a neural optical flow engine to reconstruct movement between frames and blend them into smooth light trails and rhythmic holds. It features camera-like controls—such as Sensor FPS, Shutter Angle, Samples, Falloff, and trail blending modes—along with three quick-start presets (Dream, Step Print, and Clean).",
+    "poster": "https://i.ytimg.com/vi/bmPVlJixxOY/maxresdefault.jpg",
+    "archivePath": "shutter-drag.zip",
+    "archiveUrl": "https://huggingface.co/datasets/Crynixx/AePlags/resolve/main/shutter-drag.zip?download=true",
+    "manifestPath": "manifest.json",
+    "updatedAt": "2026-12-08T19:10:50.633Z"
   }
 ]
