@@ -427,5 +427,17 @@
     "archiveUrl": "https://huggingface.co/datasets/Crynixx/AePlags/resolve/main/vibrance.zip?download=true",
     "manifestPath": "manifest.json",
     "updatedAt": "2026-12-08T19:39:43.521Z"
+  },
+  {
+    "id": "aurora",
+    "name": "Aurora",
+    "version": "unknown",
+    "type": "plugin",
+    "description": "Generates realistic, animated Aurora Borealis (Northern Lights) effects directly inside After Effects. It works natively with After Effects' 3D camera, allowing you to fly through or around the lights, with controls for colors, wave speed, swirl intensity, and brightness.",
+    "poster": "https://yandex-images.clstorage.net/4zAN8b222/1e0127Dk_pU/3inatF5jd7ACEI2-fJxq_GKGwzGWpCCgCqUHRe6-iNKFnUhrT6cdJF9iLIv2fhbQrr2kp_n_kwT-OipuxFRsBEh6iaXOZWGk0tbYvHxdKns11gd2gCU35poyBVetKQoQkcSHNUZ7xPvSfaRVqe1DhXtoomB9-IjLb2R_85bEttOeL9D5Wzr0eYSKAjS8Ga27vU0Ht0hkfWFIcEtRfa5YTghBDfmD-Mqx3L4sXC4jh4jyICcycXsHjf-qNziSQ_-RFuhX-5n-8bwLggZ4dp5iPvnIirqG6n7oRv8FmL9olg-HywB1QzfD8VX1K9Gsa8iCdq2t-nQ9hgq5670_G8n2V1PmVHlcvDn4BcVN_3SXIj4yyM59ReV15s92hNY-ZJWAxkaKuwM6gvIY_2SZqWOIA7Bv7bozegLJt-a9cF0KMlRb4Ff2WbI58wXJhX99k275fAlGtw2msWmDMoZduuiYAQ1CSTmHMUdzWzVgUqhtD89xYOQzdT2OCvesffLUCrpUXq7ZeJa8f_rPgMWytNbiNjlGDPwBqrFgyzvCVTYnEw9IwsL_QzkHNl03oduhIY-I_iVpdXv6iwr-Zrr6EkJ4VZ_ml36TcXL1TU6G_7weprdyDYt_TGg7KYFwTdtwbN5FT86LuAO3DrFfcq9SpyBIy78t5Ljzs8OCv-nxdpjBsJAVKtl5Wjkx-8BHCb581K_5uEeOPo-iuq6BMA-Ye6EVAQ5JwHgNNw15mzntVOdtSg27b2Y1cT6Jj_Jp87rSRLGX0iwSsp50P3BEikc_vZtnf_uGT3HEIr-gQP5G2PsjlYhHAk33BrZA-lW14Boh6sIN_CetsXy3AYQ7bz-9nYi-0Nel2XCYsD2ziIVDOHyRLrt8TwG3B-B6oU82h5f6b9SGic4LvoR7z3Sbu6_cY2_DjrOrojYyOAIMMuo-9t7B8xMXJBC62Lh8NAsGzjh1Vye3cccMNEirtWTJcwzX8U",
+    "archivePath": "aurora.zip",
+    "archiveUrl": "https://huggingface.co/datasets/Crynixx/AePlags/resolve/main/aurora.zip?download=true",
+    "manifestPath": "manifest.json",
+    "updatedAt": "2026-12-08T19:45:31.109Z"
   }
 ]
