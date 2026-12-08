@@ -283,5 +283,17 @@
     "archiveUrl": "https://huggingface.co/datasets/Crynixx/AePlags/resolve/main/marbling.zip?download=true",
     "manifestPath": "manifest.json",
     "updatedAt": "2026-12-08T18:59:13.732Z"
+  },
+  {
+    "id": "putty",
+    "name": "Putty",
+    "version": "1.1.9",
+    "type": "plugin",
+    "description": "Lets you bend, squash, stretch, and reshape any layer, text, logo, or cut-out using an auto-fitted lattice or an outline-hugging cage. It features smooth soft-selection handles, keyframeable mesh animation, point clustering driven by Null objects, automatic outline tracking (Cage Track), built-in organic wiggle, symmetry controls, and the ability to slide an image through a fixed warp field (Image Transform).",
+    "poster": "https://www.ziflow.com/hs-fs/hubfs/Workflower%20plugin%20for%20enhancing%20the%20organization%20and%20efficieny%20of%20After%20Effects%20projects.jpg?width=1521&height=810&name=Workflower%20plugin%20for%20enhancing%20the%20organization%20and%20efficieny%20of%20After%20Effects%20projects.jpg",
+    "archivePath": "putty.zip",
+    "archiveUrl": "https://huggingface.co/datasets/Crynixx/AePlags/resolve/main/putty.zip?download=true",
+    "manifestPath": "manifest.json",
+    "updatedAt": "2026-12-08T19:06:23.689Z"
   }
 ]
