@@ -355,5 +355,17 @@
     "archiveUrl": "https://huggingface.co/datasets/Crynixx/AePlags/resolve/main/glitchify.zip?download=true",
     "manifestPath": "manifest.json",
     "updatedAt": "2026-12-08T19:23:35.990Z"
+  },
+  {
+    "id": "loopflow",
+    "name": "loopFlow",
+    "version": "1.3.1",
+    "type": "plugin",
+    "description": "Animates still images into seamlessly looping videos by sliding pixels along two user-drawn bezier paths (which define the direction and area of movement). It works on any high-resolution still image and lets you control flow speed, loop duration, smooth crossfade blending, and static masks to freeze parts of the frame.",
+    "poster": "https://pooshock.ru/uploads/posts/2026-02/1771451450_loopflow.jpg",
+    "archivePath": "loopflow.zip",
+    "archiveUrl": "https://huggingface.co/datasets/Crynixx/AePlags/resolve/main/loopflow.zip?download=true",
+    "manifestPath": "manifest.json",
+    "updatedAt": "2026-12-08T19:25:06.589Z"
   }
 ]
