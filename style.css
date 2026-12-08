@@ -1763,6 +1763,14 @@ button {
     color: #8b90a3
 }
 
+.job-dock__empty {
+    margin: 6px 4px;
+    font-size: 13px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: #6a6f82
+}
+
 .job-dock__head-buttons {
     display: flex;
     gap: 4px;
