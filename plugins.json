@@ -295,5 +295,17 @@
     "archiveUrl": "https://huggingface.co/datasets/Crynixx/AePlags/resolve/main/putty.zip?download=true",
     "manifestPath": "manifest.json",
     "updatedAt": "2026-12-08T19:06:23.689Z"
+  },
+  {
+    "id": "scaleup",
+    "name": "ScaleUp",
+    "version": "unknown",
+    "type": "plugin",
+    "description": "Uses a GPU-accelerated neural network to enlarge low-resolution video footage and images by up to 10x while preserving fine details, reducing noise, and removing heavy compression block artifacts. It includes dedicated processing modes—such as Sharp mode for live-action footage and Cartoon mode for 2D animation and graphics.",
+    "poster": "https://media.imgcdn.org/repo/2025/07/aescripts-scaleup/6863ca478ad36-aescripts-scaleup-screenshot4.webp",
+    "archivePath": "scaleup.zip",
+    "archiveUrl": "https://huggingface.co/datasets/Crynixx/AePlags/resolve/main/scaleup.zip?download=true",
+    "manifestPath": "manifest.json",
+    "updatedAt": "2026-12-08T19:08:29.103Z"
   }
 ]
