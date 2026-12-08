@@ -259,5 +259,17 @@
     "archiveUrl": "https://huggingface.co/datasets/Crynixx/AePlags/resolve/main/flowr.zip?download=true",
     "manifestPath": "manifest.json",
     "updatedAt": "2026-12-08T18:55:08.149Z"
+  },
+  {
+    "id": "grid-engine-pro",
+    "name": "Grid Engine Pro",
+    "version": "1.1.0",
+    "type": "plugin",
+    "description": "Turns any solid layer into a customizable, animated 2D or 3D grid inside After Effects. It lets you switch between 5 grid patterns (Square, Hexagonal, Triangular, Circular, Chain Link), convert grids into 8 3D wireframe shapes (like tunnels, spheres, or wormholes) or a 3D perspective room with camera controls, and add travelling lights, pulse waves, radar scan lines, colored cell flashes, and real-time refraction presets (Glass Card, Chess Board, Graph Paper).",
+    "poster": "https://avatars.mds.yandex.net/i?id=214035784a158faccbd7ee79d67b02bfabc7daea-4909159-images-thumbs&n=13",
+    "archivePath": "grid-engine-pro.zip",
+    "archiveUrl": "https://huggingface.co/datasets/Crynixx/AePlags/resolve/main/grid-engine-pro.zip?download=true",
+    "manifestPath": "manifest.json",
+    "updatedAt": "2026-12-08T18:57:36.903Z"
   }
 ]
