@@ -148,5 +148,18 @@
     "archiveUrl": "https://huggingface.co/datasets/Crynixx/AePlags/resolve/main/magic-bullet-looks.zip?download=true",
     "manifestPath": "manifest.json",
     "updatedAt": "2026-12-08T18:13:49.983Z"
+  },
+  {
+    "id": "motion-bro-5",
+    "name": "Motion Bro 5",
+    "version": "5.0.6",
+    "type": "custom",
+    "customType": "Extension",
+    "description": "Acts as a visual library and asset manager inside After Effects and Premiere Pro. It lets you install preset packs (transitions, titles, shape graphics, and sound effects), preview them with animated thumbnails, and apply them to your timeline with a single click. Version 5 also adds an integrated Edit Tab to customize preset settings and text layers directly inside the panel, plus a Copy & Paste mode for transferring properties between clips.",
+    "poster": "https://img.youtube.com/vi/T0qe0jCMtjA/maxresdefault.jpg",
+    "archivePath": "motion-bro-5.zip",
+    "archiveUrl": "https://huggingface.co/datasets/Crynixx/AePlags/resolve/main/motion-bro-5.zip?download=true",
+    "manifestPath": "manifest.json",
+    "updatedAt": "2026-12-08T18:16:44.163Z"
   }
 ]
