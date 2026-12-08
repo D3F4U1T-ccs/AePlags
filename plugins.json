@@ -136,5 +136,17 @@
     "archiveUrl": "https://huggingface.co/datasets/Crynixx/AePlags/resolve/main/element-3d.zip?download=true",
     "manifestPath": "manifest.json",
     "updatedAt": "2026-12-08T18:12:21.301Z"
+  },
+  {
+    "id": "magic-bullet-looks",
+    "name": "Magic bullet looks",
+    "version": "11.1.4",
+    "type": "plugin",
+    "description": "• Provides a dedicated visual color grading environment inside After Effects with over 200 customizable film looks and 40+ modular optical tools. It lets you chain together color wheels, LUTs, halation, lens distortion, chromatic aberration, film grain, and vignettes inside a live visual workspace.",
+    "poster": "https://i.ytimg.com/vi/prxa0XiA9LA/maxresdefault.jpg",
+    "archivePath": "magic-bullet-looks.zip",
+    "archiveUrl": "https://huggingface.co/datasets/Crynixx/AePlags/resolve/main/magic-bullet-looks.zip?download=true",
+    "manifestPath": "manifest.json",
+    "updatedAt": "2026-12-08T18:13:49.983Z"
   }
 ]
