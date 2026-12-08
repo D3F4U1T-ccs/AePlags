@@ -199,5 +199,17 @@
     "archiveUrl": "https://huggingface.co/datasets/Crynixx/AePlags/resolve/main/rsmb.zip?download=true",
     "manifestPath": "manifest.json",
     "updatedAt": "2026-12-08T18:32:22.903Z"
+  },
+  {
+    "id": "saber",
+    "name": "Saber",
+    "version": "1.0.40",
+    "type": "plugin",
+    "description": "Generates realistic, high-energy glowing beams, lightsabers, lasers, portals, neon signs, electric arcs, and fire effects directly inside After Effects. It can trace along open or closed masks, text outlines, and 3D lights, featuring over 50 built-in presets, realistic core distortion, and volumetric glow falloff.",
+    "poster": "https://i.ytimg.com/vi/7D7fz6t9XH8/maxresdefault.jpg",
+    "archivePath": "saber.zip",
+    "archiveUrl": "https://huggingface.co/datasets/Crynixx/AePlags/resolve/main/saber.zip?download=true",
+    "manifestPath": "manifest.json",
+    "updatedAt": "2026-12-08T18:36:16.682Z"
   }
 ]
