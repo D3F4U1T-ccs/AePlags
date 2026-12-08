@@ -331,5 +331,17 @@
     "archiveUrl": "https://huggingface.co/datasets/Crynixx/AePlags/resolve/main/sapphire.zip?download=true",
     "manifestPath": "manifest.json",
     "updatedAt": "2026-12-08T19:16:32.323Z"
+  },
+  {
+    "id": "deep-glow",
+    "name": "Deep Glow",
+    "version": "unknown",
+    "type": "plugin",
+    "description": "Generates physically accurate, inverse-square falloff glows directly inside After Effects—avoiding the harsh banding and muddy blowout of the built-in Glow effect. It features intuitive threshold and radius controls, custom color tinting, built-in chromatic aberration, aspect ratio stretching, seamless glow looping, and unmult (transparent background) support.",
+    "poster": "https://i.pinimg.com/originals/91/2d/67/912d6797d2bee72e1f7778cf3a07bd49.jpg",
+    "archivePath": "deep-glow.zip",
+    "archiveUrl": "https://huggingface.co/datasets/Crynixx/AePlags/resolve/main/deep-glow.zip?download=true",
+    "manifestPath": "manifest.json",
+    "updatedAt": "2026-12-08T19:22:29.905Z"
   }
 ]
