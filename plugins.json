@@ -124,5 +124,17 @@
     "archiveUrl": "https://huggingface.co/datasets/Crynixx/AePlags/resolve/main/fxconsole.zip?download=true",
     "manifestPath": "manifest.json",
     "updatedAt": "2026-12-08T18:08:03.906Z"
+  },
+  {
+    "id": "element-3d",
+    "name": "Element 3D",
+    "version": "2.2",
+    "type": "plugin",
+    "description": "Brings a fast, real-time 3D rendering engine directly inside After Effects. It lets you import 3D models (OBJ, C4D) or extrude 2D text and masks into 3D shapes, apply realistic PBR materials and shaders, scatter and animate thousands of 3D objects using a particle replicator array, and render shadows, reflections, and ambient occlusion using your GPU.",
+    "poster": "https://avatars.mds.yandex.net/i?id=9faed5e7c6801b3677ff4c43f96d836d0e70794b-10639375-images-thumbs&n=13",
+    "archivePath": "element-3d.zip",
+    "archiveUrl": "https://huggingface.co/datasets/Crynixx/AePlags/resolve/main/element-3d.zip?download=true",
+    "manifestPath": "manifest.json",
+    "updatedAt": "2026-12-08T18:12:21.301Z"
   }
 ]
