@@ -343,5 +343,17 @@
     "archiveUrl": "https://huggingface.co/datasets/Crynixx/AePlags/resolve/main/deep-glow.zip?download=true",
     "manifestPath": "manifest.json",
     "updatedAt": "2026-12-08T19:22:29.905Z"
+  },
+  {
+    "id": "glitchify",
+    "name": "Glitchify",
+    "version": "unknown",
+    "type": "plugin",
+    "description": "• Combines multiple customizable digital glitch engines into a single effect inside After Effects. It includes modules for pixel sorting, RGB channel splitting, channel scaling, block shifting, transform glitches, and color degeneration—all controlled by a master Glitchify Amount slider, speed multipliers, and oscillation settings.",
+    "poster": "https://public-files.gumroad.com/j1ylwdqexu6v8tqrn1enyty197vz",
+    "archivePath": "glitchify.zip",
+    "archiveUrl": "https://huggingface.co/datasets/Crynixx/AePlags/resolve/main/glitchify.zip?download=true",
+    "manifestPath": "manifest.json",
+    "updatedAt": "2026-12-08T19:23:35.990Z"
   }
 ]
