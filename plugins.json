@@ -173,5 +173,18 @@
     "archiveUrl": "https://huggingface.co/datasets/Crynixx/AePlags/resolve/main/optical-flares.zip?download=true",
     "manifestPath": "manifest.json",
     "updatedAt": "2026-12-08T18:23:35.302Z"
+  },
+  {
+    "id": "prismatic",
+    "name": "Prismatic",
+    "version": "4.12",
+    "type": "custom",
+    "customType": "Extension",
+    "description": "Turns any standard text layer into animated reflective metal with pulsing prismatic light in a single click. It offers two visual styles (Prism Metal and Prism Chrome) with controls for light waves, color tinting, surface texture, and reflections. It fakes a thick, extruded 3D look completely in 2D without needing 3D layers or cameras, and includes built-in motion so the light animates automatically with zero keyframes while keeping your text fully editable.",
+    "poster": "https://archive.org/download/screenshot-2026-12-08-212702/Screenshot%202026-12-08%20212702.png",
+    "archivePath": "prismatic.zip",
+    "archiveUrl": "https://huggingface.co/datasets/Crynixx/AePlags/resolve/main/prismatic.zip?download=true",
+    "manifestPath": "manifest.json",
+    "updatedAt": "2026-12-08T18:29:11.072Z"
   }
 ]
