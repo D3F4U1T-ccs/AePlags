@@ -223,5 +223,17 @@
     "archiveUrl": "https://huggingface.co/datasets/Crynixx/AePlags/resolve/main/ae-clouds.zip?download=true",
     "manifestPath": "manifest.json",
     "updatedAt": "2026-12-08T18:48:37.300Z"
+  },
+  {
+    "id": "colorllama",
+    "name": "ColorLlama",
+    "version": "unknown",
+    "type": "plugin",
+    "description": "Lets you pick multiple source colors directly on your footage (Ctrl/Cmd-click) and map each one to a new target color using intuitive swatch pairs. It supports smooth, sharp, or posterized color blending, hue/saturation/brightness adjustments, HDR color, keyframeable color changes, and one-click export of your color grade as a standard .cube LUT file.",
+    "poster": "https://ycongnghe.com/wp-content/uploads/2025/11/Aescripts-Color-Llama.webp",
+    "archivePath": "colorllama.zip",
+    "archiveUrl": "https://huggingface.co/datasets/Crynixx/AePlags/resolve/main/colorllama.zip?download=true",
+    "manifestPath": "manifest.json",
+    "updatedAt": "2026-12-08T18:49:59.265Z"
   }
 ]
