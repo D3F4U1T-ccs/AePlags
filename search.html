@@ -50,14 +50,23 @@
             <p class="section-kicker">RESOURCE CATALOG</p>
           </div>
           <div class="admin-toolbar">
-            <label class="searchbar"
-              ><input
-                id="catalog-search"
-                type="search"
-                placeholder="Search resources..."
-                aria-label="Search resources"
-              /><span>⌕</span></label
-            ><a
+            <div class="search-cluster">
+              <label class="searchbar"
+                ><input
+                  id="catalog-search"
+                  type="search"
+                  placeholder="Search resources..."
+                  aria-label="Search resources"
+                /><span>⌕</span></label
+              ><button
+                id="catalog-filter"
+                class="button button--subtle"
+                type="button"
+              >
+                FILTER
+              </button>
+            </div>
+            <a
               id="add-plugin-link"
               class="button button--subtle hidden"
               href="admin.html?add=1"
