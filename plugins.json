@@ -463,5 +463,17 @@
     "archiveUrl": "https://huggingface.co/datasets/Crynixx/AePlags/resolve/main/afphairrig.zip?download=true",
     "manifestPath": "manifest.json",
     "updatedAt": "2026-12-09T03:10:08.637Z"
+  },
+  {
+    "id": "true-comp-duplicator",
+    "name": "True Comp Duplicator",
+    "version": "3.0",
+    "type": "script",
+    "description": "• Creates a complete, independent duplicate of a selected composition—including every nested pre-comp inside it—by automatically cloning each sub-composition in the Project panel and relinking all layers and expressions to the new copies. It also offers options for automatic prefix/suffix renaming, folder organization, and expression updating.",
+    "poster": "https://i.ytimg.com/vi/Xc5Rk1yGI2g/maxresdefault.jpg",
+    "archivePath": "true-comp-duplicator.zip",
+    "archiveUrl": "https://huggingface.co/datasets/Crynixx/AePlags/resolve/main/true-comp-duplicator.zip?download=true",
+    "manifestPath": "manifest.json",
+    "updatedAt": "2026-12-09T03:13:22.083Z"
   }
 ]
