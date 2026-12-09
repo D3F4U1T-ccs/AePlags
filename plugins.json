@@ -439,5 +439,17 @@
     "archiveUrl": "https://huggingface.co/datasets/Crynixx/AePlags/resolve/main/aurora.zip?download=true",
     "manifestPath": "manifest.json",
     "updatedAt": "2026-12-08T19:47:07.813Z"
+  },
+  {
+    "id": "3d-extruder-free",
+    "name": "3D Extruder Free",
+    "version": "1.0",
+    "type": "script",
+    "description": "Adds real 3D depth to flat 2D layers—including text, shape layers, logos, and pre-comps—in one click. You select a layer, set the extrusion depth, and the script automatically builds a 3D extruded object controlled by a single adjustment layer, allowing you to offset depth across the X, Y, and Z axes and orbit around it using After Effects' built-in 3D camera.",
+    "poster": "https://i.ytimg.com/vi/iOG0y9pziEk/maxresdefault.jpg",
+    "archivePath": "3d-extruder-free.zip",
+    "archiveUrl": "https://huggingface.co/datasets/Crynixx/AePlags/resolve/main/3d-extruder-free.zip?download=true",
+    "manifestPath": "manifest.json",
+    "updatedAt": "2026-12-09T03:05:00.346Z"
   }
 ]
