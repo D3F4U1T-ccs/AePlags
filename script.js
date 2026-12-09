@@ -15,10 +15,9 @@
   const isAdmin=hasAdmin();
   document.querySelectorAll('[data-admin-link]').forEach(link=>{link.dataset.adminState=String(isAdmin);});
   document.querySelectorAll('[data-admin-label]').forEach(label=>{label.textContent=isAdmin?'HAVE ADMIN ACCESS':'';label.classList.toggle('hidden',!isAdmin);});
-  document.querySelectorAll('[data-demo-link]').forEach(button=>button.addEventListener('click',()=>alert('The Windows utility is not published yet.')));
 
   /* ---- Hide link targets from the browser status bar (no URL preview on hover) ---- */
-  function hideLinkPreviews(root){(root||document).querySelectorAll('a[href]').forEach(link=>{const href=link.getAttribute('href');if(!href)return;if(link.target)link.dataset.linkTarget=link.target;link.dataset.href=href;link.removeAttribute('href');link.removeAttribute('target');link.setAttribute('role','link');if(!link.hasAttribute('tabindex'))link.tabIndex=0;});}
+  function hideLinkPreviews(root){(root||document).querySelectorAll('a[href]:not([download])').forEach(link=>{const href=link.getAttribute('href');if(!href)return;if(link.target)link.dataset.linkTarget=link.target;link.dataset.href=href;link.removeAttribute('href');link.removeAttribute('target');link.setAttribute('role','link');if(!link.hasAttribute('tabindex'))link.tabIndex=0;});}
   function openHiddenLink(link,newTab){const href=link.dataset.href;if(!href)return;if(newTab||link.dataset.linkTarget==='_blank'){const win=window.open(href,'_blank','noopener');if(win)win.opener=null;}else{location.href=href;}}
   document.addEventListener('click',event=>{if(event.defaultPrevented||event.button!==0)return;const link=event.target.closest('a[data-href]');if(!link)return;event.preventDefault();openHiddenLink(link,event.metaKey||event.ctrlKey||event.shiftKey);});
   document.addEventListener('auxclick',event=>{if(event.button!==1)return;const link=event.target.closest('a[data-href]');if(!link)return;event.preventDefault();openHiddenLink(link,true);});

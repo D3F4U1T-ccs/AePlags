@@ -823,13 +823,13 @@ button {
     margin: 100px auto 0;
     text-align: center;
     background: #36373e;
-    padding: 28px 55px 80px
+    padding: 30px 45px 44px
 }
 
 .download-box h1 {
     font-size: 48px;
     font-weight: 400;
-    margin-bottom: 60px
+    margin-bottom: 26px
 }
 
 .download-box p {
@@ -847,6 +847,42 @@ button {
 .download-box .notice {
     color: #aaa;
     text-align: center
+}
+
+.download-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 18px;
+    border: 1px solid var(--line);
+    background: var(--field);
+    margin-bottom: 20px;
+    text-align: left
+}
+
+.download-row__info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0
+}
+
+.download-row__name {
+    font-size: 22px;
+    letter-spacing: .02em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis
+}
+
+.download-row__meta {
+    font-size: 15px;
+    color: var(--muted)
+}
+
+.download-row .button {
+    flex: none
 }
 
 .faq-list {
