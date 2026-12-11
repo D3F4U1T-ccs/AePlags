@@ -475,5 +475,17 @@
     "archiveUrl": "https://huggingface.co/datasets/Crynixx/AePlags/resolve/main/true-comp-duplicator.zip?download=true",
     "manifestPath": "manifest.json",
     "updatedAt": "2026-12-09T03:13:22.083Z"
+  },
+  {
+    "id": "group-therapy",
+    "name": "Group Therapy",
+    "version": "4.2.2",
+    "type": "plugin",
+    "description": "Group Therapy is a plugin that adds true folder grouping directly to the After Effects timeline. It eliminates unnecessary pre-comps while keeping parenting, expressions, and layer boundaries intact. You can easily apply effects, animations, and track mattes to an entire group at once.",
+    "poster": "https://archive.org/download/screenshot-2026-12-11-101111/Screenshot%202026-12-11%20101111.png",
+    "archivePath": "group-therapy.zip",
+    "archiveUrl": "https://huggingface.co/datasets/Crynixx/AePlags/resolve/main/group-therapy.zip?download=true",
+    "manifestPath": "manifest.json",
+    "updatedAt": "2026-12-11T07:18:27.879Z"
   }
 ]
